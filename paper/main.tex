@@ -1,0 +1,877 @@
+\documentclass[11pt]{article}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+
+\title{Additivity of coherent information for heterogeneous platypus channels}
+\author{John Tripodo}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The platypus channels of Leditzky, Leung, Siddhu, Smith and Smolin are
+qutrit-input quantum channels whose coherent information was conjectured to be
+additive. An earlier argument assumes spin alignment. The strong majorization
+form of that conjecture is false.
+We prove that the coherent information of every finite tensor product of
+platypus channels, with arbitrary and possibly different parameters, is the sum
+of the single-channel values. Consequently the quantum capacity of the platypus
+channel with parameter \(s\) is \(\log_2 C(\max\{s,1-s\})\) qubits per use, where
+\(C(p)=\max_{1/2\le x\le 1}\{x+e^{h(p)}x^p(1-x)^{1-p}\}\) and \(h\) is the binary
+entropy. At \(s=1/2\) the capacity is \(\log_2\frac{1+\sqrt5}{2}\approx
+0.6942\). The proof does not use spin alignment. A Gibbs variational dual reduces
+the problem to an inequality between partial-trace exponentials, which we prove
+by interpolating simultaneously over all subsets of channel uses. The
+interpolation is driven by an entropy inequality for multi-qubit states,
+derived from a Jensen--Shannon bound through the log-Euclidean mean. As a
+by-product we prove the entropy form of spin alignment for product distributions
+over the active sites.
+\end{abstract}
+
+\section{Introduction}
+
+We use unassisted quantum capacity in the entanglement-transmission
+sense. The general coding theorem identifies this capacity with regularized
+coherent information~\cite{Lloyd97,Shor02,Devetak05}:
+\[
+ Q(\cN)=\lim_{n\to\infty}\frac1n Q^{(1)}(\cN^{\otimes n}),\qquad
+ Q^{(1)}(\cN)=\max_\rho\, I_c(\rho,\cN),\quad
+ I_c(\rho,\cN)=S(\cN(\rho))-S(\cN^c(\rho)),
+\]
+where \(\cN^c\) is a complementary channel. Because \(Q^{(1)}\) can be strictly
+superadditive, \(Q\) is known in closed form only for special classes such as
+degradable channels~\cite{DevetakShor05}. The \emph{platypus channels}
+\(\cN_s\), \(0\le s\le 1\), introduced by Leditzky, Leung, Siddhu, Smith and
+Smolin~\cite{LLSSS23,LLSSS23b}, are simple qutrit-input channels that are neither
+degradable nor antidegradable. They display striking superadditivity when combined
+with other channels. Leditzky, Leung, Siddhu, Smith and Smolin computed the one-use value,
+reduced the many-use optimization to erasure sectors, and proved additivity
+conditional on spin alignment~\cite[Sections IV--VI]{LLSSS23}. The strengthened
+majorization formulation of Alhejji and Knill~\cite{AK24} holds at the two-letter level by Alhejji's result~\cite[Section 4.3]{Alhejji25}, but Song and Chen gave a three-qubit
+counterexample at Ky Fan rank three~\cite{SongChen26}. This does not refute
+the original entropy formulation.
+Smith and Wu's unconditional additivity result for their two-parameter
+family applies on the boundary \(s=0\) or \(s+t=1\); on the original
+platypus line \(t=0\) it therefore gives the endpoints, and they leave
+weak additivity in its interior open~\cite[Proposition V.5 and Section V-C.2]{SmithWu25}.
+
+The present claim concerns tensors whose factors all belong to the original
+one-parameter family. It is not strong additivity with arbitrary assisting
+channels. Both theoretical assisted superadditivity~\cite{LLSSS23b} and
+the photonic demonstration using a symmetric platypus and a qubit amplitude-damping
+assistant~\cite{GuoEtAl26} fall outside its hypotheses.
+
+The author's separate manuscript~\cite{TripodoSym} treats the fixed
+symmetric channel. Here the biases can vary independently from site to site.
+The central additional step is a biased one-site entropy bound, applied with
+a distinct tangent and coefficient at each site under a common interpolation
+parameter. The symmetric numerical value below recovers the earlier result.
+The separate Lean proof for the symmetric channel did not cover this
+extension. The companion artifact for the present work formalizes the
+heterogeneous result directly.
+
+We address the original family as follows. Write \(h(x)=-x\log
+x-(1-x)\log(1-x)\) (natural logarithms throughout) and, for \(1/2\le p\le 1\),
+\[
+ C(p)=\max_{1/2\le x\le 1}\bigl\{x+e^{h(p)}\,x^p(1-x)^{1-p}\bigr\}.
+\]
+
+We take \(0\log 0=0\) and \(0^0=1\) in this formula, so the objective
+is \(2x\) at \(p=1\).
+
+\begin{theorem}\label{thm:main}
+For \(p_1,\dots,p_n\in[1/2,1]\) let \(\cN_{p_i}\) be the channels of
+Definition~\ref{def:channel}. Then
+\[
+ Q^{(1)}\Bigl(\bigotimes_{i=1}^n\cN_{p_i}\Bigr)=\sum_{i=1}^n\log C(p_i).
+\]
+In particular, the platypus channel \(\cN_s\) of~\cite{LLSSS23} has quantum
+capacity \(Q(\cN_s)=\log_2 C(\max\{s,1-s\})\) qubits per channel use, and
+\(Q(\cN_{1/2})=\log_2\frac{1+\sqrt5}{2}\).
+\end{theorem}
+
+Table~\ref{tab:values} lists values. The coherent information is attained by a
+product input that is diagonal in the computational basis
+(Proposition~\ref{prop:attain}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{cccccc}
+\toprule
+\(p\) & \(x_0(p)\) & optimal \(m\) & \(C(p)\) & \(Q\) (qubits) \\
+\midrule
+0.50 & 0.723607 & 0.447214 & 1.6180339887 & 0.6942419136 \\
+0.60 & 0.784387 & 0.460969 & 1.7016068872 & 0.7668977777 \\
+0.70 & 0.841807 & 0.472692 & 1.7808812826 & 0.8325913465 \\
+0.80 & 0.896579 & 0.482895 & 1.8566748839 & 0.8927212119 \\
+0.90 & 0.949192 & 0.491919 & 1.9295701282 & 0.9482794781 \\
+0.99 & 0.994992 & 0.499229 & 1.9930578446 & 0.9949835822 \\
+\bottomrule
+\end{tabular}
+\caption{The maximizer \(x_0\) of \(x+e^{h(p)}x^p(1-x)^{1-p}\), the optimal input
+weight \(m=(x_0-p)/(1-p)\) on \(\ket1\) (Proposition~\ref{prop:attain}), and the
+capacity \(\log_2C(p)\). At \(p=1/2\) one has \(x_0=(1+1/\sqrt5)/2\),
+\(m=1/\sqrt5\) and \(C=(1+\sqrt5)/2\).}
+\label{tab:values}
+\end{table}
+
+\paragraph{Method.}
+Pinching each input between \(\ket0\) and \(\mathrm{span}\{\ket1,\ket2\}\) does not
+decrease coherent information. It splits the input into sectors indexed by the
+set \(S\) of channel uses fed from \(\mathrm{span}\{\ket1,\ket2\}\). The
+environment then holds a mixture \(\sum_S m_S\,\omega_S\otimes\bigotimes_{i\notin S}\tau_{p_i}\). The spin alignment conjecture would bound its entropy for every \(m\) and
+all \(\omega_S\). Instead we pass to the Gibbs dual
+\(-S(\rho)=\sup_H\{\Tr\rho H-\log\Tr e^H\}\). The maximization over sector
+weights and sector states then becomes explicit, and the whole problem reduces to
+an inequality between the largest eigenvalues of partial expectations of a single
+Hermitian operator and its trace exponential (Theorem~\ref{thm:tensor}). We prove
+that inequality by a simultaneous interpolation over the lattice of all subsets of
+channel uses, in which the Schatten exponent of each partial expectation runs from
+\(1\) to \(\infty\). Monotonicity along the interpolation requires a lower
+bound on the entropy of a multi-qubit state in terms of log-Euclidean partial
+expectations (Theorem~\ref{thm:entropy}). That bound is proved by induction over
+qubits from a Jensen--Shannon inequality (Proposition~\ref{prop:js}), which in
+turn comes from the integral representation of relative entropy by hypothesis
+testing curves.
+
+\paragraph{Organization.}
+Section~\ref{sec:reduction} defines the channels and reduces
+Theorem~\ref{thm:main} to Theorem~\ref{thm:tensor}.
+Section~\ref{sec:js} proves the Jensen--Shannon bound.
+Section~\ref{sec:entropy} proves the entropy inequality.
+Section~\ref{sec:interp} proves Theorem~\ref{thm:tensor}.
+Section~\ref{sec:capacity} proves attainment and the product form of entropy
+alignment. Section~\ref{sec:direct-coding} gives a direct operational proof
+of the capacity formula for this family.
+
+\section{The channels and the reduction}\label{sec:reduction}
+
+\begin{definition}\label{def:channel}
+For \(1/2\le p\le 1\) let \(V_p:\C^3\to\C^3_B\otimes\C^2_E\) be the isometry
+\[
+ V_p\ket0=\sqrt p\,\ket0_B\ket0_E+\sqrt{1-p}\,\ket1_B\ket1_E,\qquad
+ V_p\ket1=\ket2_B\ket0_E,\qquad
+ V_p\ket2=\ket2_B\ket1_E,
+\]
+and let \(\cN_p(\rho)=\Tr_E V_p\rho V_p^*\) and
+\(\cN_p^c(\rho)=\Tr_B V_p\rho V_p^*\).
+\end{definition}
+
+The platypus channel \(\cN_s\) of~\cite{LLSSS23} is \(\cN_p\) with \(p=s\) when
+\(s\ge 1/2\). When \(s<1/2\), exchanging \(\ket0\leftrightarrow\ket1\) on \(B\)
+and on \(E\) and exchanging the inputs \(\ket1\leftrightarrow\ket2\) turns it into
+\(\cN_{1-s}\). Local unitaries change neither \(Q^{(1)}\) nor \(Q\).
+
+Throughout, \(\tau_p=\mathrm{diag}(p,1-p)\) and
+\(b_p(x)=x^p(1-x)^{1-p}\). For a qubit state \(\tau\) and a site \(i\) of a
+multi-qubit system, the \emph{partial expectation} is
+\[
+ \cE_i H=\Tr_i\bigl[(\tau\otimes\one)H\bigr],
+\]
+an operator on the remaining sites. Partial expectations at different sites
+commute. For \(S\subseteq[n]\) and \(H\) Hermitian on \((\C^2)^{\otimes n}\) put
+\(H_S=(\prod_{i\notin S}\cE_i)H\), an operator on the sites in \(S\) (a scalar when
+\(S=\emptyset\)).
+
+\subsection{Pinching}
+
+\begin{lemma}\label{lem:pinch}
+Let \(\Pi_0=\proj0\), \(\Pi_{12}=\proj1+\proj2\) and
+\(P(X)=\Pi_0X\Pi_0+\Pi_{12}X\Pi_{12}\). For every input \(\rho\) of
+\(\cN=\bigotimes_i\cN_{p_i}\), \(I_c(P^{\otimes n}(\rho),\cN)\ge I_c(\rho,\cN)\).
+\end{lemma}
+
+\begin{proof}
+Let \(Q_0\) project \(B\) onto \(\mathrm{span}\{\ket0,\ket1\}\) and
+\(Q_1=\proj2_B\). Then \(V_p\Pi_0=(Q_0\otimes\one_E)V_p\) and
+\(V_p\Pi_{12}=(Q_1\otimes\one_E)V_p\). Hence \(V_pP(X)V_p^*=\sum_\alpha(Q_\alpha\otimes
+\one)V_pXV_p^*(Q_\alpha\otimes\one)\). Tracing out \(E\) gives
+\(\cN(P^{\otimes n}\rho)=P_B(\cN(\rho))\), where \(P_B\) is the corresponding
+pinching on the outputs. Since pinching is unital, it does not decrease entropy.
+Tracing out \(B\), cyclicity and \(\sum_\alpha Q_\alpha=\one\) give
+\(\cN^c(P^{\otimes n}\rho)=\cN^c(\rho)\).
+\end{proof}
+
+A pinched input is \(\sum_{S\subseteq[n]}m_S\,\rho_S\), where \(m\) is a
+probability distribution and \(\rho_S\) is a state on
+\(\bigotimes_{i\in S}\mathrm{span}\{\ket1,\ket2\}\otimes\bigotimes_{i\notin S}\ket0\).
+Identify \(\mathrm{span}\{\ket1,\ket2\}\) with \(\C^2\) via \(\ket1\mapsto\ket0\),
+\(\ket2\mapsto\ket1\), and write \(\omega_S\) for the resulting state on
+\((\C^2)^{\otimes S}\).
+
+\begin{lemma}\label{lem:sectors}
+With \(d_i=e^{h(p_i)}\),
+\[
+ I_c\Bigl(\sum_Sm_S\rho_S,\cN\Bigr)
+ =H(m)+\sum_Sm_S\sum_{i\notin S}\log d_i
+ -S\Bigl(\sum_S m_S\,\omega_S\otimes\bigotimes_{i\notin S}\tau_{p_i}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+On \(\rho_S\) the output \(B_i\) is \(\proj2\) for \(i\in S\) and
+\(\tau_{p_i}\) (on \(\mathrm{span}\{\ket0,\ket1\}\)) for \(i\notin S\). The
+receiver outputs of different sectors have orthogonal supports. So the receiver
+entropy is \(H(m)+\sum_Sm_S\sum_{i\notin S}h(p_i)\). The environment of site
+\(i\) receives \(\tau_{p_i}\) for \(i\notin S\) and the transported input for
+\(i\in S\). Cross terms between sectors vanish under \(\Tr_B\).
+\end{proof}
+
+\subsection{The tensor inequality}
+
+\begin{theorem}\label{thm:tensor}
+Let \(\tau_1,\dots,\tau_n\) be qubit states with largest eigenvalues
+\(p_i\in[1/2,1)\). Let \(d_i>0\) and
+\(C_i=\max_{1/2\le x\le1}\{x+d_ib_{p_i}(x)\}\). Then for every Hermitian \(H\) on
+\((\C^2)^{\otimes n}\)
+\begin{equation}\label{eq:tensor}
+ \sum_{S\subseteq[n]}\Bigl(\prod_{i\notin S}d_i\Bigr)\exp\bigl(\lmax(H_S)\bigr)
+ \le\Bigl(\prod_{i=1}^nC_i\Bigr)\Tr e^H.
+\end{equation}
+\end{theorem}
+
+Equality holds, for example, when \(H\) is a sum of one-site terms with
+eigenvalues \(\pm a_i\) in the ordered eigenbasis of \(\tau_i\), with \(a_i\) as
+in Section~\ref{sec:interp}.
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:main}]
+We assume Theorem~\ref{thm:tensor}. First let all \(p_i<1\). By Lemma~\ref{lem:pinch} it suffices to bound pinched
+inputs. By the Gibbs variational principle,
+\[
+ -S(X)=\sup_H\{\Tr XH-\log\Tr e^H\}
+\]
+over Hermitian \(H\), valid for every state \(X\) as a supremum. For
+\(X=\sum_Sm_S\omega_S\otimes\bigotimes_{i\notin S}\tau_{p_i}\) we have
+\(\Tr XH=\sum_Sm_S\Tr\omega_SH_S\le\sum_Sm_S\lmax(H_S)\). Combining with
+Lemma~\ref{lem:sectors} and \(H(m)+\sum_Sm_Sc_S\le\log\sum_Se^{c_S}\),
+\[
+ I_c\le\sup_H\Bigl\{\log\sum_S\Bigl(\prod_{i\notin S}d_i\Bigr)e^{\lmax(H_S)}
+ -\log\Tr e^H\Bigr\}\le\sum_i\log C(p_i)
+\]
+by Theorem~\ref{thm:tensor} with \(d_i=e^{h(p_i)}\), \(\tau_i=\tau_{p_i}\). If one or more \(p_i=1\), approach these coordinates from below with the
+input fixed. Both output entropies vary continuously by the explicit
+isometries. Also \(C\) is continuous at \(1\). On one hand
+\(C(p)\le1+e^{h(p)}\to2\); on the other, for every fixed \(x<1\),
+\(x+e^{h(p)}b_p(x)\to2x\) as \(p\to1\). Taking \(x\uparrow1\) after this limit gives
+\(\liminf_{p\uparrow1} C(p)\ge2=C(1)\). The bound therefore passes to every
+fixed input, and hence to the maximum.
+\end{proof}
+
+The remaining sections prove Theorem~\ref{thm:tensor} and the matching lower
+bound.
+
+\section{A Jensen--Shannon bound}\label{sec:js}
+
+For positive definite \(A,B\) on \(\C^d\) (not necessarily normalized) and
+\(t>0\) define
+\[
+ C_t(A,B)=\Tr(A-tB)_+-\one_{t<1}\Tr(A-tB),\qquad
+ D(A\Vert B)=\Tr A(\log A-\log B)-\Tr A+\Tr B .
+\]
+Note \(C_t\ge0\), since \(C_t=\Tr(A-tB)_-\) for \(t<1\).
+
+\begin{lemma}[Integral representation]\label{lem:integral}
+For positive definite \(A,B\),
+\[
+ D(A\Vert B)=\int_0^\infty C_t(A,B)\frac{dt}{t},\qquad
+ D(B\Vert A)=\int_0^\infty C_t(A,B)\frac{dt}{t^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+For density matrices this is the hypothesis-testing representation of relative
+entropy~\cite{Frenkel23,HircheTomamichel23}. Substitute \(t=1/\gamma\) on
+\((0,1)\) and use \(C_t(A,B)=t\,\Tr(B-A/t)_+\) there. Both formulas become
+\(D(\rho\Vert\sigma)=\int_1^\infty[\Tr(\rho-\gamma\sigma)_+/\gamma+
+\Tr(\sigma-\gamma\rho)_+/\gamma^2]\,d\gamma\) for the appropriate ordered pair.
+For general traces, adjoin a scalar block: \(A'=A\oplus(c-\Tr A)\),
+\(B'=B\oplus(c-\Tr B)\) with \(c>\max(\Tr A,\Tr B)\). Both sides are additive over
+blocks and positively homogeneous, so the identity for \((A',B')/c\) minus the
+scalar identity gives the claim. The scalar identity
+\(\alpha\log(\alpha/\beta)-\alpha+\beta=\int_0^\infty[(\alpha-t\beta)_+-
+\one_{t<1}(\alpha-t\beta)]\,dt/t\) is Taylor's formula with integral remainder
+for \(u\log u-u+1\) at \(u=1\). The second formula follows in the same way.
+\end{proof}
+
+\begin{lemma}[Classical representation]\label{lem:classical}
+Let \(A,B\) be positive definite density matrices. There is a probability measure
+\(q\) on \((0,\infty)\) with \(\int r\,dq(r)=1\) such that
+\(\Tr(\alpha A-\beta B)_+=\int(\alpha r-\beta)_+\,dq(r)\) for all
+\(\alpha,\beta\ge0\). With \(dp=r\,dq\), the classical pair \((p,q)\) satisfies
+\(J(A,B)=J(p,q)\), where \(J(A,B)=S(\frac{A+B}2)-\frac12S(A)-\frac12S(B)\) is the
+Jensen--Shannon divergence.
+\end{lemma}
+
+\begin{proof}
+The function \(g(t)=\Tr(A-tB)_+=\max_{0\le P\le\one}\Tr P(A-tB)\) is convex. It
+equals \(1-t\) near \(t=0\) and vanishes for large \(t\). Let \(q=g''\) in the
+sense of distributions. It is a positive measure with total mass
+\(-g'(0^+)=1\) and first moment \(g(0)=1\), and
+\(g(t)=\int(r-t)_+\,dq(r)\). For \(\alpha>0\),
+\(\Tr(\alpha A-\beta B)_+=\alpha g(\beta/\alpha)\), and the case \(\alpha=0\) is
+trivial. Now \(J(A,B)=\frac12D(A\Vert M)+\frac12D(B\Vert M)\) with
+\(M=(A+B)/2\). By Lemma~\ref{lem:integral} each term is an integral of positive
+parts of \((1-t/2)A-(t/2)B\) and \((1-t/2)B-(t/2)A\), plus trace terms.
+For \(0\le t<2\) the first family is obtained by scaling \(g\), and
+\(\Tr(-X)_+=\Tr X_+-\Tr X\) recovers the reversed ordering (the value
+at zero follows from the traces). For \(t\ge2\) both operators are negative
+semidefinite, so their positive parts vanish. The classical pair has the
+same \(g\) and traces. For this possibly continuous pair, integrate the
+scalar formula of Lemma~\ref{lem:integral} against \(q\). Tonelli applies to
+the nonnegative corrected integrands \(C_t\).
+\end{proof}
+
+\begin{lemma}[Triangle inequality]\label{lem:triangle}
+For positive definite \(A,B,T\) and \(s>0\),
+\(C_{s^2}(A,B)\le C_s(A,T)+s\,C_s(T,B)\).
+\end{lemma}
+
+\begin{proof}
+\(A-s^2B=(A-sT)+s(T-sB)\). The positive-part trace is subadditive, and the trace
+corrections agree because \(s^2<1\iff s<1\).
+\end{proof}
+
+Let \(f(x)=h\bigl((1-\sqrt{1-4x^2})/2\bigr)\) for \(0\le x\le1/2\). With
+\(u=\sqrt{1-4x^2}\) one computes \(f'(x)=4x\operatorname{artanh}(u)/u\ge0\) and
+\(f''(x)=4(\operatorname{artanh}(u)-u)/u^3\ge0\), so \(f\) is increasing and
+convex.
+
+\begin{proposition}\label{prop:js}
+For positive definite density matrices \(A,B\),
+\[
+ J(A,B)\le\log2-f\Bigl(\tfrac12\Tr\exp\bigl(\tfrac12(\log A+\log B)\bigr)\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(q,p\) be as in Lemma~\ref{lem:classical} and \(b=\int\sqrt r\,dq\le1\) (by
+Cauchy--Schwarz). The function \(\varphi(t)=(1+t)/2-\sqrt t\) has
+\(\varphi(1)=\varphi'(1)=0\) and \(\varphi''(t)=1/(4t^{3/2})\). Taylor's formula
+and Lemma~\ref{lem:classical} give
+\[
+ 1-b=\int\varphi\,dq=\int_0^\infty\frac{C_t(A,B)}{4t^{3/2}}\,dt
+ =\int_0^\infty\frac{C_{s^2}(A,B)}{2s^2}\,ds.
+\]
+For positive definite \(T\), Lemmas~\ref{lem:triangle} and~\ref{lem:integral}
+bound this by
+\[
+ \frac12\int_0^\infty C_s(A,T)\,\frac{ds}{s^2}+\frac12\int_0^\infty C_s(T,B)\,\frac{ds}{s}
+ =\frac12\bigl[D(T\Vert A)+D(T\Vert B)\bigr].
+\] Choose \(T=\exp(\frac12(\log A+\log B))\).
+Then \(\frac12[D(T\Vert A)+D(T\Vert B)]=1-\Tr T\), so \(b\ge\Tr T\).
+
+For the classical pair, the posterior probability of the first hypothesis under
+\((p+q)/2\) is \(r/(1+r)\), and \(J(p,q)=\log2-\int h(\frac{r}{1+r})\,
+d\frac{p+q}2\). Since \(1-4r/(1+r)^2=((1-r)/(1+r))^2\), we have
+\(h(\frac r{1+r})=f(\frac{\sqrt r}{1+r})\). The average of \(\frac{\sqrt
+r}{1+r}\) under \((p+q)/2\) is \(b/2\). By Jensen, convexity and monotonicity of
+\(f\), \(J(A,B)=J(p,q)\le\log2-f(b/2)\le\log2-f(\frac12\Tr T)\).
+\end{proof}
+
+\section{An entropy inequality for qubit systems}\label{sec:entropy}
+
+For \(1/2\le p<1\) the function \(b_p\) decreases on \([p,1]\) from
+\(e^{-h(p)}\) to \(0\). Define \(f_p:[0,e^{-h(p)}]\to[0,h(p)]\) by
+\(f_p(b_p(x))=h(x)\) for \(x\in[p,1]\). Then \(f_{1/2}=f\).
+
+\begin{lemma}\label{lem:fp}
+\(f_p\) is increasing and convex.
+\end{lemma}
+
+\begin{proof}
+Differentiating \(f_p(b_p(x))=h(x)\) and using
+\(b_p'(x)=b_p(x)(p-x)/(x(1-x))\) gives
+\(f_p'(b_p(x))=x(1-x)\ell(x)/(b_p(x)(x-p))>0\) with \(\ell(x)=\log\frac
+x{1-x}\). Since \(b_p\) decreases in \(x\), convexity means that
+\(x\mapsto f_p'(b_p(x))\) is nonincreasing on \((p,1)\). Its logarithmic
+derivative times \(x(1-x)\) equals \(1/\ell(x)-p(1-p)/(x-p)\). This is
+nonpositive because \(x-p\le p(1-p)\ell(x)\) on \([p,1)\). At \(x=p\) the left
+side is \(0\) and the right side is \(p(1-p)\ell(p)\ge0\). For \(x\ge p\) the
+derivative of the left side is \(1\), while that of the right side is
+\(p(1-p)/(x(1-x))\ge1\), because \(x(1-x)\le p(1-p)\) when \(x\ge p\ge1/2\).
+\end{proof}
+
+For a positive definite state \(\rho\) on \(k\) qubits and qubit states
+\(\tau_i\) with largest eigenvalue \(p_i<1\), let
+\[
+ G_i(\rho)=\Tr\exp(\cE_i\log\rho).
+\]
+The Gibbs variational principle over states \(\omega\) of the other sites gives
+\(-h(p_i)-\log G_i(\rho)=\min_\omega D(\tau_i\otimes\omega\Vert\rho)\ge0\), so
+\(0<G_i(\rho)\le e^{-h(p_i)}\) and \(f_{p_i}(G_i(\rho))\) is defined.
+
+\begin{theorem}\label{thm:entropy}
+For every positive definite state \(\rho\) on \(k\) qubits,
+\[
+ S(\rho)\ge\sum_{i=1}^kf_{p_i}\bigl(G_i(\rho)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Induction on \(k\); the case \(k=0\) is trivial. Fix a site \(i\). Choose a Pauli
+operator \(U\) on site \(i\) whose eigenbasis is unbiased for the marginal
+\(\rho_i\): take its Bloch axis orthogonal to the Bloch vector of \(\rho_i\). Let
+\(V\) be a Pauli operator on site \(i\) anticommuting with \(U\). Measuring \(U\)
+gives outcomes \(b=\pm\) with probability \(1/2\) and conditional states
+\(\rho_b\) on the other \(k-1\) sites. Put
+\(\Delta=S(\rho)-\frac12\sum_bS(\rho_b)\).
+
+\emph{Lower bound for \(\Delta\).} The pinched state \(\frac12(\rho+U\rho U)\) has
+entropy \(\log2+\frac12\sum_bS(\rho_b)\), so \(\Delta=\log2-J(\rho,U\rho U)\).
+By Proposition~\ref{prop:js},
+\(\Delta\ge f(\frac12\Tr e^{K})\) with \(K=\frac12(\log\rho+U\log\rho\,U)\).
+Convexity of \(\Tr\exp\) gives \(\Tr e^K\ge\Tr e^{(K+VKV)/2}\). The average
+\((K+VKV)/2\) is the full Pauli twirl of \(\log\rho\) on site \(i\), namely
+\(\frac12\one_i\otimes\Tr_i\log\rho\). Hence \(\Tr
+e^K\ge2G_{i,0}\) with \(G_{i,0}=\Tr\exp(\frac12\Tr_i\log\rho)\), and
+\(\Delta\ge f(G_{i,0})\).
+
+\emph{Upper bound for \(\Delta\).} Let \(X\) be the outcome and \(R\) the other
+sites. Then \(\Delta=I(X{:}R)+S(i\vert R)\le I(i{:}R)+S(i\vert R)=S(\rho_i)\) by
+data processing.
+
+Since \(0\le\Delta\le\log2\), write \(\Delta=h(x)\) with \(x\in[1/2,1]\). Then
+\(h(x)\le S(\rho_i)\) gives \(x\ge\lmax(\rho_i)\). Since
+\(f(\sqrt{x(1-x)})=h(x)\) and \(f\) increases, \(G_{i,0}\le\sqrt{x(1-x)}\). Let
+\(v\) be a top eigenvector of \(\tau_i\) and \(p=p_i\). Write
+\(\tau_i=2(1-p)\frac{\one}2+(2p-1)\proj v\), so that
+\(\cE_i\log\rho=2(1-p)\cdot\frac12\Tr_i\log\rho+(2p-1)\bra v\log\rho\ket v\).
+Convexity of \(K\mapsto\log\Tr e^K\) gives
+\[
+ G_i(\rho)\le G_{i,0}^{2(1-p)}\bigl(\Tr\exp\bra v\log\rho\ket v\bigr)^{2p-1}.
+\]
+By the operator Jensen inequality for the operator concave logarithm~\cite{HansenPedersen03},
+\(\bra v\log\rho\ket v\le\log\bra v\rho\ket v\). Monotonicity of
+\(\Tr\exp\) then gives \(\Tr\exp\bra v\log\rho\ket v\le\bra
+v\rho_i\ket v\le\lmax(\rho_i)\le x\). Therefore
+\(G_i(\rho)\le[x(1-x)]^{1-p}x^{2p-1}=b_p(x)\). If \(x\ge p\), monotonicity of
+\(f_p\) gives \(f_p(G_i(\rho))\le h(x)=\Delta\). If \(x<p\), then \(\Delta=h(x)\ge
+h(p)\ge f_p(G_i(\rho))\). In both cases \(\Delta\ge f_{p_i}(G_i(\rho))\).
+
+\emph{The other sites.} For \(j\ne i\), pinching site \(i\) maps the family
+\(\{\tau_j\otimes\omega\}\) into itself. By data processing for relative entropy and
+the variational formula above, \(G_j(\rho)\le G_j(\frac12\rho+\frac12U\rho U)\). For the
+block-diagonal pinched state, \(\log\) acts blockwise and
+\(G_j(\frac12\rho+\frac12U\rho U)=\frac12\sum_bG_j(\rho_b)\). By induction and
+convexity and monotonicity of each \(f_{p_j}\),
+\[
+ S(\rho)=\Delta+\tfrac12\sum_bS(\rho_b)\ge f_{p_i}(G_i(\rho))
+ +\sum_{j\ne i}f_{p_j}\Bigl(\tfrac12\sum_bG_j(\rho_b)\Bigr)
+ \ge\sum_jf_{p_j}(G_j(\rho)).\qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:tensor}}\label{sec:interp}
+
+\subsection{One-site coefficients}
+
+Fix one site, dropping the index: \(p\in[1/2,1)\), \(d>0\), \(\mu=2p-1\). The
+function \(b_p\) is strictly concave on \((0,1)\): its second derivative is
+\(b_p[(p/x-(1-p)/(1-x))^2-p/x^2-(1-p)/(1-x)^2]<0\) by Jensen's inequality for
+squares. Also \(b_p'\ge0\) on \([1/2,p]\), \(b_p'(p)=0\) and \(b_p'\to-\infty\) at
+\(1\). Hence \(x+db_p(x)\) has a unique maximizer \(x_0\in(p,1)\) on \([1/2,1]\).
+For an alternative scalar certificate, the continuous function
+\(d x^p(x-p)-x(1-x)^p\) changes sign from negative at \(p\) to positive at
+\(1\). Any interior zero \(x\) satisfies \(d b_p(x)(x-p)=x(1-x)\).
+Weighted AM--GM gives, for \(0\le u\le1\),
+\[
+ b_p(u)\le b_p(x)\left(p\frac{u}{x}+(1-p)\frac{1-u}{1-x}\right).
+\]
+Adding \(u\) after multiplication by \(d\) gives the constant upper
+bound \(x+d b_p(x)\) by the zero equation.
+
+Put \(a=\frac12\log\frac{x_0}{1-x_0}>0\) and \(z_0=\tanh a=2x_0-1\in(\mu,1)\).
+Since \(b_p(\frac{1+\tanh y}2)=e^{\mu y}/(2\cosh y)\), stationarity
+\(1+db_p'(x_0)=0\) and the definition of \(C\) read
+\begin{equation}\label{eq:stat}
+ d=e^{(1-\mu)a}\frac{1-z_0}{z_0-\mu},\qquad C=\frac{e^a+de^{\mu a}}{2\cosh a}.
+\end{equation}
+For \(0\le t<1\) set \(r=1-t\), \(y=a/r\), \(z=\tanh y\), and
+\[
+ L=(2\cosh y)^r,\quad w=Le^{-\mu a}\frac{z-z_0}{z_0-\mu},\quad
+ \Phi=L+we^{\mu a}=L\frac{z-\mu}{z_0-\mu},\quad c=(\log\Phi)',
+\]
+where primes denote \(d/dt\). Let \(g=e^{\mu y}/(2\cosh y)=b_p(\frac{1+z}2)\) and
+\(\sigma=f_p(g)=h(\frac{1+z}2)=\log(2\cosh y)-y\tanh y\).
+
+\begin{lemma}\label{lem:coeff}
+\begin{enumerate}[label=(\roman*)]
+\item \(w\ge0\), \(w(0)=0\), \(\Phi(0)=2\cosh a\), and as \(t\uparrow1\):
+\(L\to e^a\), \(w\to d\), \(\Phi\to e^a+de^{\mu a}\).
+\item \((\log L)'=-\sigma\), \(c=-\sigma+y(1-z^2)/(r(z-\mu))\), and
+\(K:=w'-cw=(c+\sigma)Le^{-\mu a}=f_p'(g)/(rg^{r-1})\).
+\item \(Kx^r-f_p(x)\le c\) for all \(0\le x\le e^{-h(p)}\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We have \(z\ge z_0>\mu\) since \(y\ge a\). The limits follow from
+\((2\cosh(a/r))^r\to e^a\), \(z\to1\) and~\eqref{eq:stat}.
+(ii) \(\frac{d}{dt}[r\log(2\cosh(a/r))]=-\log(2\cosh y)+y\tanh y=-\sigma\), and
+\(z'=(1-z^2)y/r\) gives \(c\). Then \(w'-cw=Le^{-\mu
+a}z'/(z-\mu)=(c+\sigma)Le^{-\mu a}\). From the formula for \(f_p'\) in
+Lemma~\ref{lem:fp} at \(x=\frac{1+z}2\) we get \(f_p'(g)g=y(1-z^2)/(z-\mu)\).
+Since \(g^r=e^{\mu a}/L\), it follows that
+\(f_p'(g)/(rg^{r-1})=f_p'(g)g/(rg^r)=y(1-z^2)Le^{-\mu a}/(r(z-\mu))=(c+\sigma)Le^{-\mu a}\).
+(iii) The map \(u\mapsto f_p(u^{1/r})\) is convex, being an increasing convex
+function of a convex increasing function. Its tangent at \(u=g^r\) has slope
+\(f_p'(g)g^{1-r}/r=K\). Hence \(f_p(x)\ge f_p(g)+K(x^r-g^r)\), and
+\(Kg^r-f_p(g)=(c+\sigma)-\sigma=c\).
+\end{proof}
+
+\subsection{The interpolation}
+
+Attach coefficients \(w_i,c_i,\Phi_i,K_i\) to each site and use the same time
+\(t\) at all sites. For \(S\subseteq[n]\) let
+\[
+ W_S=\prod_{i\notin S}w_i,\quad
+ T_S=\bigl(\Tr\exp(H_S/r)\bigr)^r,\quad
+ \rho_S=\frac{\exp(H_S/r)}{\Tr\exp(H_S/r)},\quad
+ F=\sum_SW_ST_S .
+\]
+
+\begin{lemma}\label{lem:flow}
+\((\log T_S)'=-S(\rho_S)\), and for \(i\in S\),
+\(T_{S\setminus\{i\}}=T_S\,G_i(\rho_S)^r\).
+\end{lemma}
+
+\begin{proof}
+With \(\Lambda(\beta)=\log\Tr e^{\beta H_S}\) and \(\beta=1/r\),
+\(\frac d{dt}[r\Lambda(1/r)]=-\Lambda+\beta\Lambda'(\beta)=-S(\rho_S)\). Next,
+\(\cE_i\log\rho_S=\cE_iH_S/r-\log\Tr e^{H_S/r}\) and \(\cE_iH_S=H_{S\setminus\{i\}}\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tensor}]
+Differentiate \(F\) and reindex every pair \((S,i)\) with \(i\notin S\) as
+\((S\cup\{i\},i)\). Using Lemma~\ref{lem:flow},
+\[
+ F'=\sum_SW_ST_S\Bigl[-S(\rho_S)+\sum_{i\in S}w_i'G_i(\rho_S)^r\Bigr],\qquad
+ \Bigl(\sum_ic_i\Bigr)F=\sum_SW_ST_S\Bigl[\sum_{i\in S}c_i+\sum_{i\in S}c_iw_iG_i(\rho_S)^r\Bigr].
+\]
+Subtracting, and using Lemma~\ref{lem:coeff}(iii) with \(x=G_i(\rho_S)\le
+e^{-h(p_i)}\), then Theorem~\ref{thm:entropy} for \(\rho_S\) on the sites in \(S\):
+\begin{align*}
+ \Bigl(\sum_ic_i\Bigr)F-F'&=\sum_SW_ST_S\Bigl[S(\rho_S)+\sum_{i\in S}\bigl(c_i-K_iG_i(\rho_S)^r\bigr)\Bigr]\\
+ &\ge\sum_SW_ST_S\Bigl[S(\rho_S)-\sum_{i\in S}f_{p_i}(G_i(\rho_S))\Bigr]\ge0 .
+\end{align*}
+Here \(W_S,T_S\ge0\) by Lemma~\ref{lem:coeff}(i). Hence
+\(F/\prod_i\Phi_i\) is nonincreasing on \([0,1)\). No division by \(w_i\) was needed when differentiating the products.
+At \(t=0\) only \(S=[n]\)
+contributes and \(F=\Tr e^H\). As \(t\uparrow1\),
+\(T_S\to\exp(\lmax(H_S))\) and \(w_i\to d_i\). Therefore
+\[
+ \sum_S\Bigl(\prod_{i\notin S}d_i\Bigr)e^{\lmax(H_S)}
+ \le\Tr e^H\prod_i\frac{e^{a_i}+d_ie^{\mu_ia_i}}{2\cosh a_i}=\Bigl(\prod_iC_i\Bigr)\Tr e^H .\qedhere
+\]
+\end{proof}
+
+\section{Attainment, capacity and product-law alignment}\label{sec:capacity}
+
+\begin{proposition}\label{prop:attain}
+For \(1/2\le p<1\) let \(x_0\) maximize \(x+e^{h(p)}b_p(x)\) and
+\(m=(x_0-p)/(1-p)\). The input \(\rho=(1-m)\proj0+m\proj1\) has
+\(I_c(\rho,\cN_p)=\log C(p)\).
+\end{proposition}
+
+\begin{proof}
+Write \(d=e^{h(p)}\). The input lies in the sectors \(S=\emptyset\) (weight
+\(1-m\)) and \(S=\{1\}\) (weight \(m\), with \(\omega=\proj0\)). Its environment
+state is \(\rho_E=(1-m)\tau_p+m\proj0=\mathrm{diag}(x_0,1-x_0)\), because
+\(x_0=p+(1-p)m\). By Lemma~\ref{lem:sectors},
+\(I_c=h(m)+(1-m)\log d-h(x_0)\). Now
+\(-h(x_0)=x_0\log x_0+(1-x_0)\log(1-x_0)=m\log x_0+(1-m)\log b_p(x_0)\), since
+\(x_0=m+(1-m)p\) and \(1-x_0=(1-m)(1-p)\). Hence
+\[
+ I_c=h(m)+m\log x_0+(1-m)\log\bigl(db_p(x_0)\bigr).
+\]
+This equals \(\log(x_0+db_p(x_0))=\log C(p)\) if and only if
+\(m=x_0/(x_0+db_p(x_0))\). By stationarity
+\(d=x_0(1-x_0)/(b_p(x_0)(x_0-p))\), so
+\(x_0+db_p(x_0)=x_0(1-p)/(x_0-p)=x_0/m\).
+\end{proof}
+
+\begin{proof}[Proof of the finite-product assertion in Theorem~\ref{thm:main}]
+Products of the inputs of Proposition~\ref{prop:attain} give \(\sum_i\log
+C(p_i)\), since coherent information is additive on product inputs to product
+channels. Together with the upper bound of Section~\ref{sec:reduction} this
+proves the formula for \(Q^{(1)}\). For \(p=1\) the inputs \(\ket0,\ket1\) form a
+noiseless qubit and \(C(1)=2\). For a repeated channel the formula gives
+\(Q^{(1)}(\cN_p^{\otimes n})=n\log C(p)\) in nats. This computes
+the regularized value. The operational assertion in
+Theorem~\ref{thm:main} follows by the direct argument in
+Section~\ref{sec:direct-coding}.
+\end{proof}
+
+\begin{corollary}[Entropy alignment for product laws]\label{cor:product}
+Let \(\tau_i\) be qubit states with top eigenvalues \(p_i\in[1/2,1]\) and top
+eigenvectors \(v_i\), and let \(m_i\in[0,1]\). Put
+\(m_S=\prod_{i\in S}m_i\prod_{i\notin S}(1-m_i)\). For arbitrary states
+\(\omega_S\) on the qubits in \(S\), entangled and mutually unrelated,
+\[
+ S\Bigl(\sum_Sm_S\,\omega_S\otimes\bigotimes_{i\notin S}\tau_i\Bigr)
+ \ge\sum_ih\bigl(p_i+(1-p_i)m_i\bigr),
+\]
+with equality for \(\omega_S=\bigotimes_{i\in S}\proj{v_i}\).
+\end{corollary}
+
+\begin{proof}
+First let \(m_i\in(0,1)\) and \(p_i<1\). Put \(x_i=p_i+(1-p_i)m_i\) and
+\(d_i=x_i(1-m_i)/(m_ib_{p_i}(x_i))\). Then \(1+d_ib_{p_i}'(x_i)=0\), so \(x_i\)
+is the maximizer in Theorem~\ref{thm:tensor} and \(C_i=x_i/m_i\). The argument of
+Section~\ref{sec:reduction} with these \(d_i\) gives
+\(S\ge H(m)+\sum_i(1-m_i)\log d_i-\sum_i\log C_i\). For a product law,
+\(H(m)=\sum_ih(m_i)\). For each site,
+\(h(m)+(1-m)\log d-\log(x/m)=-x\log x-(1-x)\log(1-x)\) after substituting \(d\)
+and using \(m+(1-m)p=x\) and \((1-m)(1-p)=1-x\). The remaining cases follow by
+continuity. The aligned states give a product state whose site spectra are
+\((x_i,1-x_i)\).
+\end{proof}
+
+\begin{remark}
+The entropy form of the spin alignment conjecture~\cite{LLSSS23} asks for the
+same conclusion for every probability distribution \(m\) on subsets.
+Corollary~\ref{cor:product} proves it for product distributions. The capacity
+bound permits arbitrary correlated sector weights via the Gibbs variational
+argument in Section~\ref{sec:reduction}, independently of this corollary. We do not settle the correlated case, the strong majorization
+form (false in general~\cite{SongChen26}), the classification of all optimal
+inputs, or higher-dimensional analogues.
+\end{remark}
+
+\section{Direct operational identification}\label{sec:direct-coding}
+For clarity, the operational coding step is proved for the present channel;
+no general quantum coding theorem is needed. We use unassisted entanglement
+transmission with finite CPTP encoder and decoder, and squared Bell fidelity
+\(F=\langle\Phi_M|\omega_{R\widehat A}|\Phi_M\rangle\).
+An asymptotically achievable rate allows a vanishing error and arbitrarily
+small rate slack at every sufficiently large blocklength.
+
+\paragraph{Weak converse.}
+Represent the encoder and decoder by their complete Kraus families. The
+predecoder Bell output is a mixture of normalized states from encoder
+branches, with the usual trace weights. If the total decoded fidelity is at
+least \(1-\varepsilon\), at least one positive-mass normalized branch has
+this Bell score. This branch is used only as a witness in the converse,
+not as a postselected communication procedure. Write its predecoder state
+as \(\omega_{RB}\). It has a pure extension on \(RBE\), so
+\(S(B)-S(RB)\) is the coherent information of its corresponding channel
+input. Pull the decoder's Bell test back to \(RB\). The test accepts
+\((I_R/M)\otimes\omega_B\) with probability \(1/M^2\), since the decoder
+preserves trace. Hence binary relative-entropy monotonicity gives
+\[
+  \log M+S(B)-S(RB)
+  =D(\omega_{RB}\Vert (I_R/M)\otimes\omega_B)
+  \ge 2(1-\varepsilon)\log M-h(\varepsilon).
+\]
+Here \(0\le\varepsilon\le1/2\), and the inequality follows by expanding the
+binary divergence and using monotonicity of binary entropy on that interval.
+The exact \(n\)-use coherent-information bound now gives
+\[
+ (1-2\varepsilon)\log M
+ \le n\log C(p)+h(\varepsilon),\qquad p=\max(s,1-s).
+\]
+Thus any asymptotically achievable rate in nats is at most \(\log C(p)\).
+
+\paragraph{Direct coding.}
+It suffices to use the physical input span of \(\lvert0\rangle\) and the
+good basis vector after the bias permutation. On this span the complementary
+record is the classical Z-channel: if \(x=0\) then \(z=1\) with probability
+\(1-p\), whereas \(x=1\) forces \(z=0\). On all allowed pairs \((x,z)\), the
+receiver basis index injectively identifies the pair. For example, one
+may take \((0,0)\mapsto0\), \((0,1)\mapsto1\), and \((1,0)\mapsto2\).
+
+Take the uniform binary type class with \(t\) zeros at blocklength \(n\);
+write \(D=\binom nt\). Pick \(M\) equiprobable message bins by retaining
+\(D'=M\lfloor D/M\rfloor\) words and using a balanced random partition of
+the retained words. Codeword \(j\) is the equal superposition of its bin.
+For a fixed environment outcome \(z\), the corresponding receiver branch
+vectors \(v_{jz}\) have disjoint basis supports as \((j,z)\) varies, and
+\(\|v_{jz}\|^2=P(z\mid j)\). Thus one decoder isometry can map every
+nonzero normalized \(v_{jz}\) to \(\lvert j\rangle\lvert z\rangle\), extending
+isometrically onto an unused rejection space for the remaining receiver
+directions. There is no outcome filtering or conditioning in the code.
+Tracing the decoder and environment ancillary registers gives squared
+Bell fidelity
+\[
+ F=\sum_z\left(\frac1M\sum_j\sqrt{P(z\mid j)}\right)^2
+ \ge \bigl(1-\operatorname{TV}(P_{JZ},U_J\otimes P_Z)\bigr)^2.
+\]
+The inequality is Cauchy--Schwarz applied to the affinity with
+\(U_J\otimes P_Z\), whose affinity is at least one minus total variation.
+
+For an environment word of weight \(u\), the untrimmed posterior is uniform
+on \(\binom{n-u}{t-u}\) input words: all compatible words have the same
+likelihood \(p^{t-u}(1-p)^u\). The weight \(u\) is binomial
+\(\operatorname{Bin}(t,1-p)\) under the untrimmed type law. Balanced random
+bins have pairwise collision probability at most \(1/M\). The second-moment
+bound, retaining the density factor \(D/D'\) in the favorable contribution,
+implies that some binning satisfies
+\[
+ \operatorname{TV}(P_{JZ},U_J\otimes P_Z)
+ \le \frac{D}{2D'}\sqrt{M/L}
+       +\frac{tp(1-p)}{a^2},
+\]
+provided \(\binom{n-u}{t-u}\ge L\) whenever
+\(\lvert u-t(1-p)\rvert<a\). The adverse probability term is Chebyshev's
+bound, with the same binomial weight law also holding after trimming
+because each retained word has the same number of zeros.
+
+Write \(t=\lfloor n q\rfloor\), where \(0<q<1\), and take \(a=n\eta\).
+The binomial type-count lower bound implies, for any \(R_2<H(X|Z)\)
+at the limiting Z-channel input law \(\Pr(X=0)=q\), that some fixed
+\(\eta>0\) makes \(L=\exp(nR_2)\) admissible for every sufficiently large
+\(n\). Indeed the normalized available support rate is
+\((1-u/n)h((t/n-u/n)/(1-u/n))\) up to \(O(\log n/n)\), uniformly on a
+neighborhood of the mean. With \(0<R<R_2\), choose \(M=\lceil\exp(nR)\rceil\).
+The type count also gives \(D\ge M\), so \(D/D'\le2\). The leakage bound
+vanishes. On the chosen physical span, \(H(X|Z)=S(B)-S(E)\), since the
+receiver label bijectively recovers the pair \((X,Z)\) on its support.
+Choosing \(q\) from the single-use optimizer proves all positive rates
+below \(\log C(p)\). Dimension one handles rate zero; at \(p=1\) the good
+two-dimensional span is noiseless. Bias permutations give the result
+for the full interval \(s\in[0,1]\).
+
+The exact Lean package checks the literal squared-Bell CPTP formulation and
+both directions of the capacity equality, including the symmetric case.
+In the \texttt{AllParameterPlatypus} namespace,
+\texttt{operational\_capacity} gives \(\log_2 C(p)\).
+The theorem \texttt{operational\_equals\_regularization}
+identifies this with the computed regularized coherent information. These statements
+are distinct from the heterogeneous finite-block coherent-information
+maximum. The separate closed product-law entropy-alignment minimum and its unitary
+corollary are checked in the companion Lean module. We do not formalize a
+general-channel coding theorem, alternate worst-case transmission conventions,
+or strong additivity with unrelated channels.
+
+\section*{Verification and disclosure}
+The main finite-product maximum through arbitrary complex positive
+semidefinite trace-one inputs, its homogeneous regularized
+coherent-information value, and the symmetric golden-ratio specialization
+are checked in Lean~4. The finite-product statement permits independently
+varying biases throughout the closed interval, including mixtures of
+endpoints and interior sites. The artifact uses explicit Stinespring
+matrices, the two concrete partial traces and literal eigenvalue entropy.
+The matrix inequalities in Theorems~\ref{thm:tensor} and~\ref{thm:entropy}
+are also checked in the proof development. The direct proof above checks the actual entanglement-transmission capacity
+for this family, through finite CPTP encoders and decoders and squared Bell
+fidelity. The proof does not invoke a formalization of the general coding
+theorem or formally identify alternate worst-case capacity conventions.
+Corollary~\ref{cor:product} is also checked in Lean, separately from the seven
+principal Challenge/Solution statements; it includes the closed endpoints
+and is restricted to independent product weights.
+
+The numerical experiments in the appendix are falsification controls,
+not evidence on which the proofs depend. AI systems contributed
+substantially to the mathematical development, drafting, formalization
+and checks. Independent agent checks and mechanical replay are not
+human refereeing; no human proof verification is claimed. No AI
+system is listed as an author.
+
+\appendix
+\section{Numerical controls}
+The script \texttt{verify.py} (NumPy and SciPy) checks, with fixed seeds:
+\begin{enumerate}[label=(\arabic*)]
+\item \(C(1/2)=\frac{1+\sqrt5}2\) and a near-endpoint check
+\(\lvert C(1-10^{-9})-2\rvert<10^{-6}\);
+\item Lemma~\ref{lem:integral} for unnormalized positive definite inputs by
+quadrature (maximum error \(2\cdot10^{-14}\));
+\item Lemma~\ref{lem:triangle} on 6{,}000 instances;
+\item Proposition~\ref{prop:js} on 2{,}000 pairs of states up to dimension 4;
+\item convexity of \(f_p\) on a grid of 25 parameters;
+\item Theorem~\ref{thm:entropy} on 2{,}000 random states of up to three qubits;
+\item Theorem~\ref{thm:tensor} on 2{,}000 Hermitian operators on up to three
+qubits, with both \(d_i=e^{h(p_i)}\) and random \(d_i\);
+\item Corollary~\ref{cor:product} on 2{,}000 instances with random entangled
+sector states;
+\item Proposition~\ref{prop:attain} for 12 values of \(p\) (maximum observed error below
+\(2\cdot10^{-13}\));
+\item direct maximization of two-use coherent information for the parameter
+pairs \((\frac12,\frac12)\), \((0.7,0.55)\) and \((0.9,0.6)\), with 20 random starts each.
+The best values approach the bound from below, to within \(10^{-8}\).
+\end{enumerate}
+An independent script, \texttt{heterogeneous.py}, evaluates three-use
+coherent information directly from the isometries. For each of
+\((0.5,0.7,0.9)\), \((0.5,0.95,1)\), \((0.5,1-10^{-9},1)\) and \((1,1,1)\),
+the product construction agrees with the formula within \(10^{-11}\) nats.
+None of 72 random joint inputs per triple exceeded the bound within that
+tolerance.
+
+Separate adversarial searches (60 Nelder--Mead runs each, on two and three
+qubits) minimized the slack in Theorems~\ref{thm:entropy} and~\ref{thm:tensor}.
+They found minima \(7\cdot10^{-8}\) and a ratio of \(1.00002\), consistent with
+sharp inequalities. A three-use search at \(p=1/2\) over \(27\times27\) inputs
+found no value above \(3\log\varphi\).
+
+\begin{thebibliography}{99}
+\bibitem{TripodoSym} J.~Tripodo, The quantum capacity of the symmetric platypus
+channel, \href{https://hexagonmath.org/2612.01542v1}{Hexagon 2612.01542v1} (2026).
+\bibitem{AK24} M.~A. Alhejji and E.~Knill, Towards a resolution of the spin
+alignment problem, \emph{Comm. Math. Phys.} 405, 119 (2024).
+\href{https://arxiv.org/abs/2307.06894}{arXiv:2307.06894}.
+\bibitem{Alhejji25} M.~A. Alhejji, Refining Ky Fan's majorization relation with
+linear programming, \emph{Ann. Henri Poincar\'e} (2025).
+\href{https://arxiv.org/abs/2410.18254}{arXiv:2410.18254}.
+\bibitem{Devetak05} I.~Devetak, The private classical capacity and quantum
+capacity of a quantum channel, \emph{IEEE Trans. Inf. Theory} 51, 44--55 (2005).
+\href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+\bibitem{DevetakShor05} I.~Devetak and P.~W. Shor, The capacity of a quantum
+channel for simultaneous transmission of classical and quantum information,
+\emph{Comm. Math. Phys.} 256, 287--303 (2005).
+\bibitem{Frenkel23} P.~E. Frenkel, Integral formula for quantum relative entropy
+implies data processing inequality, \emph{Quantum} 7, 1102 (2023).
+\href{https://arxiv.org/abs/2208.12194}{arXiv:2208.12194}.
+\bibitem{GuoEtAl26} Y.~Guo, B.-X.~Wang, X.-M.~Hu, Y.-F.~Huang,
+C.-F.~Li, G.-C.~Guo and B.-H.~Liu, Experimental observation of
+entropic-singularity-induced nonadditive quantum communication in a
+qutrit platypus channel,
+\href{https://arxiv.org/abs/2605.17418}{arXiv:2605.17418} (2026).
+\bibitem{HansenPedersen03} F.~Hansen and G.~K. Pedersen, Jensen's operator
+inequality, \emph{Bull. London Math. Soc.} 35, 553--564 (2003).
+\bibitem{HircheTomamichel23} C.~Hirche and M.~Tomamichel, Quantum R\'enyi and
+\(f\)-divergences from integral representations.
+\href{https://arxiv.org/abs/2306.12343}{arXiv:2306.12343}.
+\bibitem{LLSSS23} F.~Leditzky, D.~Leung, V.~Siddhu, G.~Smith and J.~A. Smolin,
+The platypus of the quantum channel zoo, \emph{IEEE Trans. Inf. Theory} 69
+(2023). \href{https://arxiv.org/abs/2202.08380}{arXiv:2202.08380}.
+\bibitem{LLSSS23b} F.~Leditzky, D.~Leung, V.~Siddhu, G.~Smith and J.~A. Smolin,
+Generic nonadditivity of quantum capacity in simple channels, \emph{Phys. Rev.
+Lett.} 130, 200801 (2023).
+\href{https://arxiv.org/abs/2202.08377}{arXiv:2202.08377}.
+\bibitem{Lloyd97} S.~Lloyd, Capacity of the noisy quantum channel, \emph{Phys.
+Rev. A} 55, 1613 (1997).
+\bibitem{Shor02} P.~W. Shor, The quantum channel capacity and coherent
+information, lecture notes, MSRI Workshop on Quantum Computation (2002).
+\bibitem{SmithWu25} G.~Smith and P.~Wu, Additivity of quantum capacities in
+simple non-degradable quantum channels, \emph{IEEE Trans. Inf. Theory} 71 (2025).
+\href{https://arxiv.org/abs/2409.03927}{arXiv:2409.03927}.
+\bibitem{SongChen26} Z.~Song and L.~Chen, A counterexample to the strong spin
+alignment conjecture, \emph{J. Math. Phys.} 67, 112202 (2026).
+\href{https://arxiv.org/abs/2603.25410}{arXiv:2603.25410}.
+\end{thebibliography}
+\end{document}

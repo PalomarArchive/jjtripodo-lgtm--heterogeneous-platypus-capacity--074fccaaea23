@@ -1,0 +1,680 @@
+name = "all_parameter_platypus"
+version = "1.0.0"
+defaultTargets = ["Solution", "Audit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Audit"
+roots = ["Audit"]
+
+[[lean_lib]]
+name = "BiasedErasureEnsembleConverse"
+roots = ["BiasedErasureEnsembleConverse"]
+
+[[lean_lib]]
+name = "BiasedPhysicalGibbs"
+roots = ["BiasedPhysicalGibbs"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "GibbsInterfaces"
+roots = ["GibbsInterfaces"]
+
+[[lean_lib]]
+name = "PhysicalBiasedChannel"
+roots = ["PhysicalBiasedChannel"]
+
+[[lean_lib]]
+name = "PhysicalBiasedClosedMaximum"
+roots = ["PhysicalBiasedClosedMaximum"]
+
+[[lean_lib]]
+name = "PhysicalBiasedCoherentMaximum"
+roots = ["PhysicalBiasedCoherentMaximum"]
+
+[[lean_lib]]
+name = "PhysicalBiasedCoherentUpper"
+roots = ["PhysicalBiasedCoherentUpper"]
+
+[[lean_lib]]
+name = "PhysicalBiasedEndpointAttainment"
+roots = ["PhysicalBiasedEndpointAttainment"]
+
+[[lean_lib]]
+name = "PhysicalBiasedFlip"
+roots = ["PhysicalBiasedFlip"]
+
+[[lean_lib]]
+name = "PhysicalBiasedInteriorAll"
+roots = ["PhysicalBiasedInteriorAll"]
+
+[[lean_lib]]
+name = "PhysicalBiasedLocalBudget"
+roots = ["PhysicalBiasedLocalBudget"]
+
+[[lean_lib]]
+name = "PhysicalBiasedMarkedEncoding"
+roots = ["PhysicalBiasedMarkedEncoding"]
+
+[[lean_lib]]
+name = "PhysicalBiasedOperationalCapacity"
+roots = ["PhysicalBiasedOperationalCapacity"]
+
+[[lean_lib]]
+name = "PhysicalBiasedOperationalCodeAPI"
+roots = ["PhysicalBiasedOperationalCodeAPI"]
+
+[[lean_lib]]
+name = "PhysicalBiasedOperationalRates"
+roots = ["PhysicalBiasedOperationalRates"]
+
+[[lean_lib]]
+name = "PhysicalBiasedOperationalRestriction"
+roots = ["PhysicalBiasedOperationalRestriction"]
+
+[[lean_lib]]
+name = "PhysicalBiasedProductAttainment"
+roots = ["PhysicalBiasedProductAttainment"]
+
+[[lean_lib]]
+name = "PhysicalBiasedSurvival"
+roots = ["PhysicalBiasedSurvival"]
+
+[[lean_lib]]
+name = "PhysicalDPIInput"
+roots = ["PhysicalDPIInput"]
+
+[[lean_lib]]
+name = "PhysicalGibbsBlocks"
+roots = ["PhysicalGibbsBlocks"]
+
+[[lean_lib]]
+name = "PhysicalGibbsCompression"
+roots = ["PhysicalGibbsCompression"]
+
+[[lean_lib]]
+name = "PhysicalHeterogeneousTensorEntropy"
+roots = ["PhysicalHeterogeneousTensorEntropy"]
+
+[[lean_lib]]
+name = "PhysicalHeterogeneousTensorFlow"
+roots = ["PhysicalHeterogeneousTensorFlow"]
+
+[[lean_lib]]
+name = "PhysicalMarginalEntropy"
+roots = ["PhysicalMarginalEntropy"]
+
+[[lean_lib]]
+name = "PlatBiasedCandidate"
+roots = ["PlatBiasedCandidate"]
+
+[[lean_lib]]
+name = "PlatBiasedEndpoint"
+roots = ["PlatBiasedEndpoint"]
+
+[[lean_lib]]
+name = "PlatBiasedFlow"
+roots = ["PlatBiasedFlow"]
+
+[[lean_lib]]
+name = "PlatBiasedJensen"
+roots = ["PlatBiasedJensen"]
+
+[[lean_lib]]
+name = "PlatBiasedLogit"
+roots = ["PlatBiasedLogit"]
+
+[[lean_lib]]
+name = "PlatBiasedOptimizer"
+roots = ["PlatBiasedOptimizer"]
+
+[[lean_lib]]
+name = "PlatHeterogeneousClock"
+roots = ["PlatHeterogeneousClock"]
+
+[[lean_lib]]
+name = "PlatypusAffinityDeficiency"
+roots = ["PlatypusAffinityDeficiency"]
+
+[[lean_lib]]
+name = "PlatypusAffinityLimit"
+roots = ["PlatypusAffinityLimit"]
+
+[[lean_lib]]
+name = "PlatypusAffinityPowers"
+roots = ["PlatypusAffinityPowers"]
+
+[[lean_lib]]
+name = "PlatypusAnyBasisBudget"
+roots = ["PlatypusAnyBasisBudget"]
+
+[[lean_lib]]
+name = "PlatypusBalancedBins"
+roots = ["PlatypusBalancedBins"]
+
+[[lean_lib]]
+name = "PlatypusBalancedDensity"
+roots = ["PlatypusBalancedDensity"]
+
+[[lean_lib]]
+name = "PlatypusBalancedDensityLocal"
+roots = ["PlatypusBalancedDensityLocal"]
+
+[[lean_lib]]
+name = "PlatypusBalancedLift"
+roots = ["PlatypusBalancedLift"]
+
+[[lean_lib]]
+name = "PlatypusBalancedQubit"
+roots = ["PlatypusBalancedQubit"]
+
+[[lean_lib]]
+name = "PlatypusBinaryPinchBound"
+roots = ["PlatypusBinaryPinchBound"]
+
+[[lean_lib]]
+name = "PlatypusBlockEntropy"
+roots = ["PlatypusBlockEntropy"]
+
+[[lean_lib]]
+name = "PlatypusBlockLogShift"
+roots = ["PlatypusBlockLogShift"]
+
+[[lean_lib]]
+name = "PlatypusBlockRelativeEntropy"
+roots = ["PlatypusBlockRelativeEntropy"]
+
+[[lean_lib]]
+name = "PlatypusBudgetInduction"
+roots = ["PlatypusBudgetInduction"]
+
+[[lean_lib]]
+name = "PlatypusChannel"
+roots = ["PlatypusChannel"]
+
+[[lean_lib]]
+name = "PlatypusClassicalJS"
+roots = ["PlatypusClassicalJS"]
+
+[[lean_lib]]
+name = "PlatypusClassicalPosteriorBound"
+roots = ["PlatypusClassicalPosteriorBound"]
+
+[[lean_lib]]
+name = "PlatypusClockDifferential"
+roots = ["PlatypusClockDifferential"]
+
+[[lean_lib]]
+name = "PlatypusClockLimits"
+roots = ["PlatypusClockLimits"]
+
+[[lean_lib]]
+name = "PlatypusCodeSize"
+roots = ["PlatypusCodeSize"]
+
+[[lean_lib]]
+name = "PlatypusComplementBasis"
+roots = ["PlatypusComplementBasis"]
+
+[[lean_lib]]
+name = "PlatypusConcreteBudget"
+roots = ["PlatypusConcreteBudget"]
+
+[[lean_lib]]
+name = "PlatypusDiagonalBound"
+roots = ["PlatypusDiagonalBound"]
+
+[[lean_lib]]
+name = "PlatypusDiagonalFunctional"
+roots = ["PlatypusDiagonalFunctional"]
+
+[[lean_lib]]
+name = "PlatypusEndpointEnvelope"
+roots = ["PlatypusEndpointEnvelope"]
+
+[[lean_lib]]
+name = "PlatypusEntropyJensenFinite"
+roots = ["PlatypusEntropyJensenFinite"]
+
+[[lean_lib]]
+name = "PlatypusEntropyShape"
+roots = ["PlatypusEntropyShape"]
+
+[[lean_lib]]
+name = "PlatypusErasureTrace"
+roots = ["PlatypusErasureTrace"]
+
+[[lean_lib]]
+name = "PlatypusFiniteHashVariance"
+roots = ["PlatypusFiniteHashVariance"]
+
+[[lean_lib]]
+name = "PlatypusFiniteTrimTV"
+roots = ["PlatypusFiniteTrimTV"]
+
+[[lean_lib]]
+name = "PlatypusFixedPinchDPI"
+roots = ["PlatypusFixedPinchDPI"]
+
+[[lean_lib]]
+name = "PlatypusFrenkelCommonLog"
+roots = ["PlatypusFrenkelCommonLog"]
+
+[[lean_lib]]
+name = "PlatypusFrenkelCommonReal"
+roots = ["PlatypusFrenkelCommonReal"]
+
+[[lean_lib]]
+name = "PlatypusFrenkelDPI"
+roots = ["PlatypusFrenkelDPI"]
+
+[[lean_lib]]
+name = "PlatypusFrenkelEntropy"
+roots = ["PlatypusFrenkelEntropy"]
+
+[[lean_lib]]
+name = "PlatypusFrenkelFibers"
+roots = ["PlatypusFrenkelFibers"]
+
+[[lean_lib]]
+name = "PlatypusFrenkelMajorant"
+roots = ["PlatypusFrenkelMajorant"]
+
+[[lean_lib]]
+name = "PlatypusFrenkelMeasurable"
+roots = ["PlatypusFrenkelMeasurable"]
+
+[[lean_lib]]
+name = "PlatypusFrenkelMidpoint"
+roots = ["PlatypusFrenkelMidpoint"]
+
+[[lean_lib]]
+name = "PlatypusGeneralHockey"
+roots = ["PlatypusGeneralHockey"]
+
+[[lean_lib]]
+name = "PlatypusGibbsDensity"
+roots = ["PlatypusGibbsDensity"]
+
+[[lean_lib]]
+name = "PlatypusGibbsMarginal"
+roots = ["PlatypusGibbsMarginal"]
+
+[[lean_lib]]
+name = "PlatypusHermitianTesting"
+roots = ["PlatypusHermitianTesting"]
+
+[[lean_lib]]
+name = "PlatypusHockeyScaling"
+roots = ["PlatypusHockeyScaling"]
+
+[[lean_lib]]
+name = "PlatypusHockeyTriangle"
+roots = ["PlatypusHockeyTriangle"]
+
+[[lean_lib]]
+name = "PlatypusInertiaDiagonal"
+roots = ["PlatypusInertiaDiagonal"]
+
+[[lean_lib]]
+name = "PlatypusInertiaHermitian"
+roots = ["PlatypusInertiaHermitian"]
+
+[[lean_lib]]
+name = "PlatypusInertiaLayerCake"
+roots = ["PlatypusInertiaLayerCake"]
+
+[[lean_lib]]
+name = "PlatypusInertiaResolvent"
+roots = ["PlatypusInertiaResolvent"]
+
+[[lean_lib]]
+name = "PlatypusLayerCakeFinite"
+roots = ["PlatypusLayerCakeFinite"]
+
+[[lean_lib]]
+name = "PlatypusLayerCakeIntegral"
+roots = ["PlatypusLayerCakeIntegral"]
+
+[[lean_lib]]
+name = "PlatypusLocalBasis"
+roots = ["PlatypusLocalBasis"]
+
+[[lean_lib]]
+name = "PlatypusLogEuclideanBound"
+roots = ["PlatypusLogEuclideanBound"]
+
+[[lean_lib]]
+name = "PlatypusMarkLaw"
+roots = ["PlatypusMarkLaw"]
+
+[[lean_lib]]
+name = "PlatypusMarkedBellFidelity"
+roots = ["PlatypusMarkedBellFidelity"]
+
+[[lean_lib]]
+name = "PlatypusMarkedBinSecrecy"
+roots = ["PlatypusMarkedBinSecrecy"]
+
+[[lean_lib]]
+name = "PlatypusMarkedDecoder"
+roots = ["PlatypusMarkedDecoder"]
+
+[[lean_lib]]
+name = "PlatypusMarkedSite"
+roots = ["PlatypusMarkedSite"]
+
+[[lean_lib]]
+name = "PlatypusMarkedSums"
+roots = ["PlatypusMarkedSums"]
+
+[[lean_lib]]
+name = "PlatypusMatrixDeficiency"
+roots = ["PlatypusMatrixDeficiency"]
+
+[[lean_lib]]
+name = "PlatypusMatrixLogIntegral"
+roots = ["PlatypusMatrixLogIntegral"]
+
+[[lean_lib]]
+name = "PlatypusMatrixLogWeights"
+roots = ["PlatypusMatrixLogWeights"]
+
+[[lean_lib]]
+name = "PlatypusMidpointCorrectionBound"
+roots = ["PlatypusMidpointCorrectionBound"]
+
+[[lean_lib]]
+name = "PlatypusMidpointProfile"
+roots = ["PlatypusMidpointProfile"]
+
+[[lean_lib]]
+name = "PlatypusMidpointTail"
+roots = ["PlatypusMidpointTail"]
+
+[[lean_lib]]
+name = "PlatypusNormalizedEnsemble"
+roots = ["PlatypusNormalizedEnsemble"]
+
+[[lean_lib]]
+name = "PlatypusNormalizedEntropyLimit"
+roots = ["PlatypusNormalizedEntropyLimit"]
+
+[[lean_lib]]
+name = "PlatypusNormalizedMidpoint"
+roots = ["PlatypusNormalizedMidpoint"]
+
+[[lean_lib]]
+name = "PlatypusOneSiteBudget"
+roots = ["PlatypusOneSiteBudget"]
+
+[[lean_lib]]
+name = "PlatypusOperationalBellTest"
+roots = ["PlatypusOperationalBellTest"]
+
+[[lean_lib]]
+name = "PlatypusOperationalBinaryDPI"
+roots = ["PlatypusOperationalBinaryDPI"]
+
+[[lean_lib]]
+name = "PlatypusOperationalConverseScalar"
+roots = ["PlatypusOperationalConverseScalar"]
+
+[[lean_lib]]
+name = "PlatypusOperationalEncoderConverse"
+roots = ["PlatypusOperationalEncoderConverse"]
+
+[[lean_lib]]
+name = "PlatypusOperationalFidelityIdentity"
+roots = ["PlatypusOperationalFidelityIdentity"]
+
+[[lean_lib]]
+name = "PlatypusOperationalKrausPullback"
+roots = ["PlatypusOperationalKrausPullback"]
+
+[[lean_lib]]
+name = "PlatypusOperationalPhysicalPureBranch"
+roots = ["PlatypusOperationalPhysicalPureBranch"]
+
+[[lean_lib]]
+name = "PlatypusOperationalPureEntropy"
+roots = ["PlatypusOperationalPureEntropy"]
+
+[[lean_lib]]
+name = "PlatypusOperationalReferenceLimit"
+roots = ["PlatypusOperationalReferenceLimit"]
+
+[[lean_lib]]
+name = "PlatypusOptimizerSpectrum"
+roots = ["PlatypusOptimizerSpectrum"]
+
+[[lean_lib]]
+name = "PlatypusOverlapBridge"
+roots = ["PlatypusOverlapBridge"]
+
+[[lean_lib]]
+name = "PlatypusOverlapDefect"
+roots = ["PlatypusOverlapDefect"]
+
+[[lean_lib]]
+name = "PlatypusPartitionDifferential"
+roots = ["PlatypusPartitionDifferential"]
+
+[[lean_lib]]
+name = "PlatypusPartitionMonotone"
+roots = ["PlatypusPartitionMonotone"]
+
+[[lean_lib]]
+name = "PlatypusPauliBlocks"
+roots = ["PlatypusPauliBlocks"]
+
+[[lean_lib]]
+name = "PlatypusPhysicalDecompose"
+roots = ["PlatypusPhysicalDecompose"]
+
+[[lean_lib]]
+name = "PlatypusPhysicalDensity"
+roots = ["PlatypusPhysicalDensity"]
+
+[[lean_lib]]
+name = "PlatypusPhysicalReceiver"
+roots = ["PlatypusPhysicalReceiver"]
+
+[[lean_lib]]
+name = "PlatypusPhysicalSectors"
+roots = ["PlatypusPhysicalSectors"]
+
+[[lean_lib]]
+name = "PlatypusPhysicalTrimAdapter"
+roots = ["PlatypusPhysicalTrimAdapter"]
+
+[[lean_lib]]
+name = "PlatypusPhysicalTrimRate"
+roots = ["PlatypusPhysicalTrimRate"]
+
+[[lean_lib]]
+name = "PlatypusPowerTangent"
+roots = ["PlatypusPowerTangent"]
+
+[[lean_lib]]
+name = "PlatypusProductEntropy"
+roots = ["PlatypusProductEntropy"]
+
+[[lean_lib]]
+name = "PlatypusProductLawAlignment"
+roots = ["PlatypusProductLawAlignment"]
+
+[[lean_lib]]
+name = "PlatypusProfileSlopes"
+roots = ["PlatypusProfileSlopes"]
+
+[[lean_lib]]
+name = "PlatypusReceiverEntropy"
+roots = ["PlatypusReceiverEntropy"]
+
+[[lean_lib]]
+name = "PlatypusReverseProfile"
+roots = ["PlatypusReverseProfile"]
+
+[[lean_lib]]
+name = "PlatypusSampledGrid"
+roots = ["PlatypusSampledGrid"]
+
+[[lean_lib]]
+name = "PlatypusScalarAffinity"
+roots = ["PlatypusScalarAffinity"]
+
+[[lean_lib]]
+name = "PlatypusScalarClock"
+roots = ["PlatypusScalarClock"]
+
+[[lean_lib]]
+name = "PlatypusScalarResolvent"
+roots = ["PlatypusScalarResolvent"]
+
+[[lean_lib]]
+name = "PlatypusSchattenEndpoint"
+roots = ["PlatypusSchattenEndpoint"]
+
+[[lean_lib]]
+name = "PlatypusSectorAverage"
+roots = ["PlatypusSectorAverage"]
+
+[[lean_lib]]
+name = "PlatypusSectorBudget"
+roots = ["PlatypusSectorBudget"]
+
+[[lean_lib]]
+name = "PlatypusSectorCoefficients"
+roots = ["PlatypusSectorCoefficients"]
+
+[[lean_lib]]
+name = "PlatypusSectorConverse"
+roots = ["PlatypusSectorConverse"]
+
+[[lean_lib]]
+name = "PlatypusSectorEnsemble"
+roots = ["PlatypusSectorEnsemble"]
+
+[[lean_lib]]
+name = "PlatypusSectorErase"
+roots = ["PlatypusSectorErase"]
+
+[[lean_lib]]
+name = "PlatypusSectorInterpolation"
+roots = ["PlatypusSectorInterpolation"]
+
+[[lean_lib]]
+name = "PlatypusSectorThermal"
+roots = ["PlatypusSectorThermal"]
+
+[[lean_lib]]
+name = "PlatypusSiteInvariance"
+roots = ["PlatypusSiteInvariance"]
+
+[[lean_lib]]
+name = "PlatypusSlopeJumps"
+roots = ["PlatypusSlopeJumps"]
+
+[[lean_lib]]
+name = "PlatypusSmoothEnvironment"
+roots = ["PlatypusSmoothEnvironment"]
+
+[[lean_lib]]
+name = "PlatypusSpectralComposition"
+roots = ["PlatypusSpectralComposition"]
+
+[[lean_lib]]
+name = "PlatypusSpectralEffects"
+roots = ["PlatypusSpectralEffects"]
+
+[[lean_lib]]
+name = "PlatypusSpectralMeasure"
+roots = ["PlatypusSpectralMeasure"]
+
+[[lean_lib]]
+name = "PlatypusSurvivingBlocks"
+roots = ["PlatypusSurvivingBlocks"]
+
+[[lean_lib]]
+name = "PlatypusSurvivingPinch"
+roots = ["PlatypusSurvivingPinch"]
+
+[[lean_lib]]
+name = "PlatypusSymmetricEntropyIntegral"
+roots = ["PlatypusSymmetricEntropyIntegral"]
+
+[[lean_lib]]
+name = "PlatypusSymmetricEntropyLimit"
+roots = ["PlatypusSymmetricEntropyLimit"]
+
+[[lean_lib]]
+name = "PlatypusTensorBudget"
+roots = ["PlatypusTensorBudget"]
+
+[[lean_lib]]
+name = "PlatypusTestingCurve"
+roots = ["PlatypusTestingCurve"]
+
+[[lean_lib]]
+name = "PlatypusTestingEntropyBound"
+roots = ["PlatypusTestingEntropyBound"]
+
+[[lean_lib]]
+name = "PlatypusTestingGridError"
+roots = ["PlatypusTestingGridError"]
+
+[[lean_lib]]
+name = "PlatypusThermalDerivative"
+roots = ["PlatypusThermalDerivative"]
+
+[[lean_lib]]
+name = "PlatypusThermalSite"
+roots = ["PlatypusThermalSite"]
+
+[[lean_lib]]
+name = "PlatypusThermalWeight"
+roots = ["PlatypusThermalWeight"]
+
+[[lean_lib]]
+name = "PlatypusTraceExpVariational"
+roots = ["PlatypusTraceExpVariational"]
+
+[[lean_lib]]
+name = "PlatypusTwoSiteTransport"
+roots = ["PlatypusTwoSiteTransport"]
+
+[[lean_lib]]
+name = "PlatypusTypeCount"
+roots = ["PlatypusTypeCount"]
+
+[[lean_lib]]
+name = "PlatypusTypeLimit"
+roots = ["PlatypusTypeLimit"]
+
+[[lean_lib]]
+name = "PlatypusUniformGrid"
+roots = ["PlatypusUniformGrid"]
+
+[[lean_lib]]
+name = "PlatypusUnitaryEntropy"
+roots = ["PlatypusUnitaryEntropy"]
+
+[[lean_lib]]
+name = "PlatypusUnitaryPinchDPI"
+roots = ["PlatypusUnitaryPinchDPI"]
+
+[[lean_lib]]
+name = "PlatypusUnitaryTesting"
+roots = ["PlatypusUnitaryTesting"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AllParameterPlatypus.max_coherent_information_nats",
+    "AllParameterPlatypus.regularized_coherent_information",
+    "AllParameterPlatypus.C_half",
+    "AllParameterPlatypus.symmetric_regularized_coherent_information",
+    "AllParameterPlatypus.operational_capacity",
+    "AllParameterPlatypus.operational_equals_regularization",
+    "AllParameterPlatypus.symmetric_operational_capacity"
+  ],
+  "definition_names": [
+    "AllParameterPlatypus.tensorIsometry",
+    "AllParameterPlatypus.bellCodeFidelity",
+    "AllParameterPlatypus.physicalCodeBlock",
+    "AllParameterPlatypus.operationalAchievableNats",
+    "AllParameterPlatypus.operationalCapacityBits"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

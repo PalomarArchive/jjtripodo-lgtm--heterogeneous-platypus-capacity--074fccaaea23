@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the accompanying manuscript and the exact Lean release."
+title: "Additivity of coherent information for heterogeneous platypus channels"
+authors:
+  - family-names: "Tripodo"
+    given-names: "John"
+version: "1.0.0"
+type: software
+license: Apache-2.0

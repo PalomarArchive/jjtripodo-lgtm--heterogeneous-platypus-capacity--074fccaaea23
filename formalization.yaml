@@ -1,0 +1,84 @@
+version: "v0.4"
+project:
+  name: "Additivity of coherent information for heterogeneous platypus channels"
+  description: "Exact attained coherent-information maximum for arbitrary finite products of the original platypus channels across all independent closed-interval biases, and the exact unassisted homogeneous operational capacity."
+  authors: ["John Tripodo"]
+  responsible_maintainers: ["John Tripodo"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph", "cs.IT"]
+  msc2020: ["81P45", "94A17", "03B35"]
+sources:
+  - title: "Additivity of coherent information for heterogeneous platypus channels"
+    authors: ["John Tripodo"]
+    type: "paper"
+    relationship: "formalizes"
+    note: "The protected statements include the exact finite-product maximum and a specialized proof of the actual unassisted operational capacity."
+  - title: "The Platypus of the Quantum Channel Zoo"
+    id: "arXiv:2202.08380"
+    relationship: "background"
+    note: "Original channel family and coherent-information additivity context."
+related_formalizations:
+  - id: "https://github.com/jjtripodo-lgtm/symmetric-platypus-capacity/tree/5e178f30fb0230a940126a55aa6fecf6eb27f17a"
+    relationship: "builds-on"
+    note: "Pinned Apache-2.0 symmetric proof supplies matrix and entropy foundations; the heterogeneous proof is substantive new code."
+status:
+  scope: "All finite tensor products, all independent biases in [0,1], actual receiver and complementary channel, arbitrary trace-one PSD inputs, and exact homogeneous regularization. Exact operational equality is proved through explicit constant-composition codes and the physical weak converse. The separate product-law entropy-alignment minimum and unitary corollary are kernel-checked and included in Audit but not in the seven Comparator targets."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI-assisted Lean development"
+      tool_setup: "Separate proof construction, adversarial reconstruction, pinned Lean replay, and exact Challenge/Solution comparison."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "managed cloud workspace"
+      prompting_notes: "Scope first; independently attack all endpoint and heterogeneous-product claims."
+  spend_usd: "not tracked"
+  notes: "AI-assisted proof and formalization; human oversight does not imply human line-by-line proof review."
+fidelity:
+  divergences: "The protected formalization includes native unassisted operational capacity for the actual platypus family, not a proof of the general Lloyd–Shor–Devetak theorem. The closed product-law minimum and unitary corollary are checked separately and not protected here. Alternate worst-case transmission conventions are not formalized."
+review:
+  status: "statement alignment and independent agent proof checks"
+  reviewers: []
+  notes: "No human referee review claimed. Protected Comparator status must be recorded at the actual checked release commit."
+alignment:
+  namespace: "AllParameterPlatypus"
+  statements:
+    - source: "Main theorem: exact heterogeneous finite-block maximum"
+      lean: "AllParameterPlatypus.max_coherent_information_nats"
+      module: "Solution"
+      status: "proved"
+    - source: "Main theorem: regularized coherent-information value"
+      lean: "AllParameterPlatypus.regularized_coherent_information"
+      module: "Solution"
+      status: "proved"
+    - source: "Main theorem: symmetric special value"
+      lean: "AllParameterPlatypus.symmetric_regularized_coherent_information"
+      module: "Solution"
+      status: "proved"
+    - source: "Main theorem: native unassisted operational capacity"
+      lean: "AllParameterPlatypus.operational_capacity"
+      module: "Solution"
+      status: "proved"
+    - source: "Main theorem: equality of operational and regularized values"
+      lean: "AllParameterPlatypus.operational_equals_regularization"
+      module: "Solution"
+      status: "proved"
+    - source: "Main theorem: symmetric operational capacity"
+      lean: "AllParameterPlatypus.symmetric_operational_capacity"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary: closed product-law entropy-alignment minimum"
+      lean: "HeterogeneousPlatypus.independent_product_entropy_alignment_minimum"
+      module: "PlatypusProductLawAlignment"
+      status: "proved"
+    - source: "Corollary: closed product-law alignment under a global unitary"
+      lean: "HeterogeneousPlatypus.independent_product_entropy_alignment_unitary"
+      module: "PlatypusProductLawAlignment"
+      status: "proved"
+acknowledgements: "Lean, mathlib, the original platypus-channel authors, and the prior symmetric formalization."
