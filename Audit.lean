@@ -1,6 +1,10 @@
-import Solution
-import PlatypusOperationalFidelityIdentity
-import PlatypusProductLawAlignment
+module
+
+public import Solution
+public import PlatypusOperationalFidelityIdentity
+public import PlatypusProductLawAlignment
+
+@[expose] public section
 #print axioms AllParameterPlatypus.max_coherent_information_nats
 #print axioms AllParameterPlatypus.regularized_coherent_information
 #print axioms AllParameterPlatypus.C_half

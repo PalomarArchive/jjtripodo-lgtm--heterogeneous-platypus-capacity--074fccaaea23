@@ -1,11 +1,15 @@
+module
 
-import PhysicalHeterogeneousTensorEntropy
-import PlatypusSectorErase
-import PlatypusThermalWeight
-import PlatypusSectorBudget
-import PlatypusSchattenEndpoint
-import PlatBiasedOptimizer
-import Mathlib.Tactic.Ring
+
+public import PhysicalHeterogeneousTensorEntropy
+public import PlatypusSectorErase
+public import PlatypusThermalWeight
+public import PlatypusSectorBudget
+public import PlatypusSchattenEndpoint
+public import PlatBiasedOptimizer
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix Finset PlatypusSectorAverage PlatypusSectorErase

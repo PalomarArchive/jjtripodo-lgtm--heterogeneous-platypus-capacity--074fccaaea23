@@ -1,6 +1,10 @@
-import PlatBiasedLogit
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import PlatBiasedLogit
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 

@@ -1,4 +1,10 @@
-import PlatBiasedCandidate
+module
+
+import all Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+public import PlatBiasedCandidate
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Filter Set

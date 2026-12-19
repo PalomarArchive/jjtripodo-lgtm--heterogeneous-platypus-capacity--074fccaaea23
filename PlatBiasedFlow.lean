@@ -1,6 +1,10 @@
-import PlatBiasedLogit
-import PlatHeterogeneousClock
-import Mathlib.Topology.Algebra.Monoid
+module
+
+public import PlatBiasedLogit
+public import PlatHeterogeneousClock
+public import Mathlib.Topology.Algebra.Monoid
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Finset Filter Set

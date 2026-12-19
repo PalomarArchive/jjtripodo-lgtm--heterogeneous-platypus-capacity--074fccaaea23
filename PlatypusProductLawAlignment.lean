@@ -1,5 +1,11 @@
-import PhysicalBiasedClosedMaximum
-import PlatypusSectorConverse
+module
+
+import all Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+public import PhysicalBiasedClosedMaximum
+public import PlatypusSectorConverse
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix Finset

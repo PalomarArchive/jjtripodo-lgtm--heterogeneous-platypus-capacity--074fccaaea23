@@ -1,10 +1,14 @@
-import PlatypusGibbsDensity
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import PhysicalGibbsCompression
-import GibbsInterfaces
-import PlatypusOneSiteBudget
+module
+
+public import PlatypusGibbsDensity
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import PhysicalGibbsCompression
+public import GibbsInterfaces
+public import PlatypusOneSiteBudget
+
+@[expose] public section
 
 
 

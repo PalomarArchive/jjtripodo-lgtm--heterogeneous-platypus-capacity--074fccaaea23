@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Finset

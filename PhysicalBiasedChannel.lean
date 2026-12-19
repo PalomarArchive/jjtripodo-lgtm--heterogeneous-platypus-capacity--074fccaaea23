@@ -1,5 +1,9 @@
-import PhysicalHeterogeneousTensorFlow
-import PlatypusPhysicalReceiver
+module
+
+public import PhysicalHeterogeneousTensorFlow
+public import PlatypusPhysicalReceiver
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix Finset PlatypusChannel PlatypusPhysicalSectors PlatypusSectorAverage

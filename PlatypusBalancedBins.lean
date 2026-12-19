@@ -1,11 +1,15 @@
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Logic.Equiv.Sum
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Logic.Equiv.Sum
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 open scoped BigOperators
 

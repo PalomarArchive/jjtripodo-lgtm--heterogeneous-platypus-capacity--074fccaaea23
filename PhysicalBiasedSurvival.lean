@@ -1,9 +1,15 @@
+module
 
-import BiasedPhysicalGibbs
-import PlatypusSurvivingPinch
-import PlatypusSurvivingBlocks
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+import all Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+
+public import BiasedPhysicalGibbs
+public import PlatypusSurvivingPinch
+public import PlatypusSurvivingBlocks
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix PlatypusGibbsDensity PlatypusOneSiteBudget PlatypusInertiaResolvent

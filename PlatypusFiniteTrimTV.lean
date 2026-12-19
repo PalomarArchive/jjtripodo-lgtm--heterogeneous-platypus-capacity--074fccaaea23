@@ -1,5 +1,9 @@
-import PlatypusFiniteHashVariance
-import PlatypusMarkLaw
+module
+
+public import PlatypusFiniteHashVariance
+public import PlatypusMarkLaw
+
+@[expose] public section
 
 open Finset
 namespace PlatypusFiniteTrimTV

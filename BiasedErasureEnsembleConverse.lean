@@ -1,5 +1,9 @@
-import PhysicalHeterogeneousTensorFlow
-import PlatypusSectorConverse
+module
+
+public import PhysicalHeterogeneousTensorFlow
+public import PlatypusSectorConverse
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix Finset

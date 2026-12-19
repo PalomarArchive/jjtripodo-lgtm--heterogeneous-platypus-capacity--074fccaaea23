@@ -1,5 +1,9 @@
-import PhysicalBiasedClosedMaximum
-import PhysicalBiasedOperationalCapacity
+module
+
+public import PhysicalBiasedClosedMaximum
+public import PhysicalBiasedOperationalCapacity
+
+@[expose] public section
 
 /-! Standalone exact all-parameter Platypus coherent-information and physical operational capacity statements. -/
 namespace AllParameterPlatypus

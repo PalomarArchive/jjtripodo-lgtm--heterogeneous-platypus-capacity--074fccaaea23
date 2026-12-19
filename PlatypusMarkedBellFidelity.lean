@@ -1,6 +1,10 @@
-import PlatypusMarkedBinSecrecy
-import PlatypusMarkedDecoder
-import Mathlib.Analysis.Complex.Order
+module
+
+public import PlatypusMarkedBinSecrecy
+public import PlatypusMarkedDecoder
+public import Mathlib.Analysis.Complex.Order
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Finset

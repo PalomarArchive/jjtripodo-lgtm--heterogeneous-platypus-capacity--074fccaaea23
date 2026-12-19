@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.Floor.Semiring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.Order.Floor.Semiring
+
+@[expose] public section
 
 namespace PlatypusCodeSize
 open Filter

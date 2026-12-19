@@ -1,5 +1,9 @@
-import PlatBiasedEndpoint
-import PlatypusTypeCount
+module
+
+public import PlatBiasedEndpoint
+public import PlatypusTypeCount
+
+@[expose] public section
 
 open Filter
 open scoped Topology

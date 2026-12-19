@@ -1,5 +1,9 @@
-import PlatypusBalancedBins
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import PlatypusBalancedBins
+public import Mathlib.Data.Nat.Choose.Sum
+
+@[expose] public section
 
 open scoped BigOperators
 namespace PlatypusMarkLaw

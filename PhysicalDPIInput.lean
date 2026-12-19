@@ -1,8 +1,12 @@
-import PhysicalGibbsBlocks
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.Order
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.Trace
+module
+
+public import PhysicalGibbsBlocks
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Order
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Trace
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix

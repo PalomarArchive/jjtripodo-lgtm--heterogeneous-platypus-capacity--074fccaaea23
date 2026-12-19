@@ -1,6 +1,10 @@
-import PlatypusOperationalBellTest
-import PlatypusReverseProfile
-import PhysicalGibbsCompression
+module
+
+public import PlatypusOperationalBellTest
+public import PlatypusReverseProfile
+public import PhysicalGibbsCompression
+
+@[expose] public section
 
 /-! An actual two-outcome effect on arbitrary finite complex matrices
 instantiates the pinned Frenkel DPI. The reference support condition is

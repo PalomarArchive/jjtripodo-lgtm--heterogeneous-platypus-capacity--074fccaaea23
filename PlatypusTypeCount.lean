@@ -1,9 +1,15 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-import PlatypusBalancedBins
+module
+
+import all Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+public import PlatypusBalancedBins
+
+@[expose] public section
 
 open scoped BigOperators
 namespace PlatypusTypeCount

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.Complex.Order
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
+module
+
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Complex.Order
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+public import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
+
+@[expose] public section
 
 /-! Standalone exact all-parameter Platypus coherent-information and physical operational capacity statements. -/
 namespace AllParameterPlatypus

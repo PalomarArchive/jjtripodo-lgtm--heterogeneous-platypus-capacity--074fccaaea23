@@ -1,6 +1,10 @@
-import PhysicalBiasedOperationalRestriction
-import PlatypusMarkedDecoder
-import PlatypusMarkedBellFidelity
+module
+
+public import PhysicalBiasedOperationalRestriction
+public import PlatypusMarkedDecoder
+public import PlatypusMarkedBellFidelity
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix Finset PlatypusChannel

@@ -1,5 +1,9 @@
-import PhysicalBiasedOperationalRates
-import PlatypusPhysicalTrimRate
+module
+
+public import PhysicalBiasedOperationalRates
+public import PlatypusPhysicalTrimRate
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Filter

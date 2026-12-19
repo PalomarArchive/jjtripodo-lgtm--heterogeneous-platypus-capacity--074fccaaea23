@@ -1,5 +1,9 @@
-import PhysicalBiasedCoherentMaximum
-import PhysicalBiasedFlip
+module
+
+public import PhysicalBiasedCoherentMaximum
+public import PhysicalBiasedFlip
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix PlatypusChannel

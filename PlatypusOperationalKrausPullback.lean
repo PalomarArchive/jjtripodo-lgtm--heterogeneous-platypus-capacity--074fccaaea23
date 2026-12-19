@@ -1,6 +1,10 @@
-import PlatypusOperationalBinaryDPI
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import PlatypusOperationalBinaryDPI
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+
+@[expose] public section
 
 /-! The actual finite Kraus decoder pulls back the Bell effect to the
 predecoder register. No second decoder entropy inequality is required. -/

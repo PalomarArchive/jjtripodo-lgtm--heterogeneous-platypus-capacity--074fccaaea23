@@ -1,13 +1,17 @@
+module
 
-import PhysicalDPIInput
-import PlatypusFrenkelDPI
-import PlatypusDiagonalFunctional
-import PlatypusBlockEntropy
-import PlatypusGibbsDensity
-import PlatypusPauliBlocks
-import Mathlib.Tactic.Linarith
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Tactic.Ring
+
+public import PhysicalDPIInput
+public import PlatypusFrenkelDPI
+public import PlatypusDiagonalFunctional
+public import PlatypusBlockEntropy
+public import PlatypusGibbsDensity
+public import PlatypusPauliBlocks
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open PlatypusSpectralEffects PlatypusFrenkelEntropy

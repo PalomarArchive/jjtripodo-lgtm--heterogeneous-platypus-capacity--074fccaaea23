@@ -1,5 +1,9 @@
-import PhysicalBiasedChannel
-import PhysicalBiasedCoherentUpper
+module
+
+public import PhysicalBiasedChannel
+public import PhysicalBiasedCoherentUpper
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix Finset PlatypusChannel PlatypusConcreteBudget PlatypusTraceExpVariational

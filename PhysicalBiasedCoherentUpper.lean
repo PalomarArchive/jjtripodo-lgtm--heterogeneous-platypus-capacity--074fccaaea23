@@ -1,7 +1,11 @@
-import PhysicalBiasedChannel
-import BiasedErasureEnsembleConverse
-import PlatypusReceiverEntropy
-import PlatBiasedCandidate
+module
+
+public import PhysicalBiasedChannel
+public import BiasedErasureEnsembleConverse
+public import PlatypusReceiverEntropy
+public import PlatBiasedCandidate
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix Finset PlatypusChannel PlatypusPhysicalSectors PlatypusSectorAverage

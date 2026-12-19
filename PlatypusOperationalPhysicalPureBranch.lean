@@ -1,5 +1,9 @@
-import PlatypusOperationalPureEntropy
-import PhysicalBiasedCoherentMaximum
+module
+
+public import PlatypusOperationalPureEntropy
+public import PhysicalBiasedCoherentMaximum
+
+@[expose] public section
 
 /-! Physical all-word Stinespring calculation for a normalized pure
 input purification. This proves the exact coherent-information bridge

@@ -1,4 +1,8 @@
-import PhysicalBiasedCoherentMaximum
+module
+
+public import PhysicalBiasedCoherentMaximum
+
+@[expose] public section
 
 /-! Product attainment through both strict-interior and noiseless sites.
 Zero output probabilities are handled exactly, with the same trace

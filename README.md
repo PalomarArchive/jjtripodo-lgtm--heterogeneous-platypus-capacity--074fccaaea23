@@ -28,6 +28,8 @@ strong additivity with unrelated channels.
 
 ## Reproduce
 
+See the [Lean build and interface audit](VERIFICATION.md).
+
 With the exact toolchain from `lean-toolchain` and Linux bubblewrap available:
 
 ```sh

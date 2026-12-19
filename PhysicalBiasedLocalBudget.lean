@@ -1,17 +1,23 @@
-import PlatypusEntropyShape
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import PlatypusGibbsDensity
-import Mathlib.Analysis.Matrix.PosDef
-import PlatypusGibbsMarginal
-import PlatypusSurvivingBlocks
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import PhysicalMarginalEntropy
-import BiasedPhysicalGibbs
-import PlatypusAnyBasisBudget
+module
+
+import all Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+public import PlatypusEntropyShape
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import PlatypusGibbsDensity
+public import Mathlib.Analysis.Matrix.PosDef
+public import PlatypusGibbsMarginal
+public import PlatypusSurvivingBlocks
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FieldSimp
+public import PhysicalMarginalEntropy
+public import BiasedPhysicalGibbs
+public import PlatypusAnyBasisBudget
+
+@[expose] public section
 
 
 

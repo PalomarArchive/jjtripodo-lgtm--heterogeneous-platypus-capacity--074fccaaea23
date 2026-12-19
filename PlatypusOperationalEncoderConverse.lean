@@ -1,5 +1,9 @@
-import PlatypusOperationalPhysicalPureBranch
-import PhysicalBiasedClosedMaximum
+module
+
+public import PlatypusOperationalPhysicalPureBranch
+public import PhysicalBiasedClosedMaximum
+
+@[expose] public section
 
 /-! Actual finite Kraus encoder and decoder converse. The entanglement
 fidelity is a squared Bell overlap, using the unconditioned channel.

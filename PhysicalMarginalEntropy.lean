@@ -1,8 +1,12 @@
+module
 
-import PhysicalGibbsCompression
-import PlatypusFixedPinchDPI
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+
+public import PhysicalGibbsCompression
+public import PlatypusFixedPinchDPI
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix PlatypusPauliBlocks PlatypusSpectralComposition PlatypusFrenkelMidpoint

@@ -1,9 +1,13 @@
+module
 
-import PhysicalBiasedLocalBudget
-import PhysicalBiasedSurvival
-import PlatypusTensorBudget
-import PlatBiasedJensen
-import Mathlib.Tactic.Linarith
+
+public import PhysicalBiasedLocalBudget
+public import PhysicalBiasedSurvival
+public import PlatypusTensorBudget
+public import PlatBiasedJensen
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix PlatypusConcreteBudget PlatypusOneSiteBudget PlatypusPauliBlocks

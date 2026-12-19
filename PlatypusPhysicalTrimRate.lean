@@ -1,6 +1,10 @@
-import PlatypusCodeSize
-import PlatypusPhysicalTrimAdapter
-import PlatypusTypeLimit
+module
+
+public import PlatypusCodeSize
+public import PlatypusPhysicalTrimAdapter
+public import PlatypusTypeLimit
+
+@[expose] public section
 
 open Matrix Filter PlatypusTypeLimit
 open scoped Topology BigOperators

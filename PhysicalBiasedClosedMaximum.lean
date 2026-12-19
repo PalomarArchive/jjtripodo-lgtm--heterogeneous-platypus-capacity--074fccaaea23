@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
-import Mathlib.Analysis.Matrix.Order
-import PlatypusGibbsDensity
-import PhysicalBiasedCoherentMaximum
-import PhysicalBiasedInteriorAll
-import PhysicalBiasedEndpointAttainment
+module
+
+public import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
+public import Mathlib.Analysis.Matrix.Order
+public import PlatypusGibbsDensity
+public import PhysicalBiasedCoherentMaximum
+public import PhysicalBiasedInteriorAll
+public import PhysicalBiasedEndpointAttainment
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix Finset Set Filter

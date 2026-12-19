@@ -1,6 +1,12 @@
-import PlatBiasedFlow
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Tactic.FinCases
+module
+
+import all Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+public import PlatBiasedFlow
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Finset Filter Set

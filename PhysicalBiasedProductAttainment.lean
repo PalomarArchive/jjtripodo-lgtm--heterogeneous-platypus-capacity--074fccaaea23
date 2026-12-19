@@ -1,6 +1,10 @@
-import PhysicalBiasedChannel
-import PlatBiasedCandidate
-import PlatypusProductEntropy
+module
+
+public import PhysicalBiasedChannel
+public import PlatBiasedCandidate
+public import PlatypusProductEntropy
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix Finset PlatypusChannel PlatypusDiagonalFunctional PlatypusProductEntropy

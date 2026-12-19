@@ -1,4 +1,8 @@
-import PhysicalBiasedChannel
+module
+
+public import PhysicalBiasedChannel
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Finset PlatypusChannel

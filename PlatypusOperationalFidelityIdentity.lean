@@ -1,4 +1,8 @@
-import PlatypusOperationalEncoderConverse
+module
+
+public import PlatypusOperationalEncoderConverse
+
+@[expose] public section
 
 /-! The operational converse's coordinate score is precisely the Bell
 overlap obtained by applying the actual lifted encoder, isometry,

@@ -1,7 +1,11 @@
-import PhysicalBiasedChannel
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.Complex.Order
-import Mathlib.Tactic.NoncommRing
+module
+
+public import PhysicalBiasedChannel
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.Complex.Order
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix Finset

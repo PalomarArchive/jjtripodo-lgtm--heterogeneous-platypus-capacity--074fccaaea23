@@ -1,5 +1,9 @@
-import PlatypusOperationalReferenceLimit
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+module
+
+public import PlatypusOperationalReferenceLimit
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+
+@[expose] public section
 
 /-! Rectangular Schmidt entropy identity using characteristic-polynomial
 roots. Neither dimension matching nor full rank of either reduction is

@@ -1,5 +1,9 @@
-import PlatypusFiniteTrimTV
-import PhysicalBiasedOperationalCodeAPI
+module
+
+public import PlatypusFiniteTrimTV
+public import PhysicalBiasedOperationalCodeAPI
+
+@[expose] public section
 
 open Finset Matrix
 namespace PlatypusPhysicalTrimAdapter

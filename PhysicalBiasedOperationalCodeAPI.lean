@@ -1,6 +1,10 @@
-import PhysicalBiasedFlip
-import PhysicalBiasedMarkedEncoding
-import PlatypusOperationalEncoderConverse
+module
+
+public import PhysicalBiasedFlip
+public import PhysicalBiasedMarkedEncoding
+public import PlatypusOperationalEncoderConverse
+
+@[expose] public section
 namespace HeterogeneousPlatypus
 open Matrix BigOperators OperationalConverse PlatypusChannel
 variable {J Z : Type*} [Fintype J] [DecidableEq J] [Nonempty J] [Fintype Z]

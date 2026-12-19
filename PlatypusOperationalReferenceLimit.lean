@@ -1,5 +1,9 @@
-import PlatypusOperationalKrausPullback
-import PlatypusUnitaryEntropy
+module
+
+public import PlatypusOperationalKrausPullback
+public import PlatypusUnitaryEntropy
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus.OperationalConverse
 open Matrix Finset Set Filter

@@ -1,4 +1,10 @@
-import PhysicalBiasedOperationalCodeAPI
+module
+
+import all Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+public import PhysicalBiasedOperationalCodeAPI
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Matrix Finset Filter PlatypusChannel OperationalConverse

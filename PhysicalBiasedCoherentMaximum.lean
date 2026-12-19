@@ -1,6 +1,10 @@
-import PhysicalBiasedProductAttainment
-import PhysicalBiasedCoherentUpper
-import PlatBiasedEndpoint
+module
+
+public import PhysicalBiasedProductAttainment
+public import PhysicalBiasedCoherentUpper
+public import PlatBiasedEndpoint
+
+@[expose] public section
 
 /-!
 For the original (single-parameter) biased platypus family, this file

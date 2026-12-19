@@ -1,7 +1,11 @@
-import PlatypusOperationalConverseScalar
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.Complex.Order
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import PlatypusOperationalConverseScalar
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.Complex.Order
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus.OperationalConverse
 open Matrix Finset

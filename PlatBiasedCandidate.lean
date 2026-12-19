@@ -1,6 +1,12 @@
-import PlatBiasedOptimizer
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.BigOperators
+module
+
+import all Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+public import PlatBiasedOptimizer
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 namespace HeterogeneousPlatypus
 open Finset Set
